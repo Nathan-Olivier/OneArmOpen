@@ -1,0 +1,46 @@
+// Run in the Editor: unity command script eval --file (a copy of this file with KITDIR and the names filled in).
+// Turns the files written by make.py into one mesh asset and one prefab per fighter, and two shared materials.
+using System.IO;using System.Linq;using UnityEngine;using UnityEditor;using Newtonsoft.Json.Linq;
+string dir="KITDIR", res="Assets/OneArmOpen/Resources/", log="";
+var mats=new Material[2];string[] teams={"blue","coral"},labels={"FighterBlue","FighterCoral"};
+for(int k=0;k<2;k++)
+{
+    var c=JObject.Parse(File.ReadAllText(dir+"/palette-"+teams[k]+".json"))["c"].Select(x=>(byte)(int)x).ToArray();
+    var tex=new Texture2D(8,8,TextureFormat.RGB24,false);var px=new Color32[64];
+    for(int i=0;i<64;i++)px[i]=new Color32(c[i*3],c[i*3+1],c[i*3+2],255);
+    tex.SetPixels32(px);string png=res+labels[k]+".png";File.WriteAllBytes(png,tex.EncodeToPNG());AssetDatabase.ImportAsset(png);
+    var imp=(TextureImporter)AssetImporter.GetAtPath(png);imp.mipmapEnabled=false;imp.filterMode=FilterMode.Point;imp.textureCompression=TextureImporterCompression.Uncompressed;imp.npotScale=TextureImporterNPOTScale.None;imp.wrapMode=TextureWrapMode.Clamp;imp.SaveAndReimport();
+    string path=res+labels[k]+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
+    if(!m){m=new Material(AssetDatabase.LoadAssetAtPath<Material>(res+"RingSurface.mat"));AssetDatabase.CreateAsset(m,path);}
+    m.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(png));m.SetColor("_BaseColor",Color.white);m.SetFloat("_Smoothness",.12f);EditorUtility.SetDirty(m);mats[k]=m;
+}
+foreach(var pair in "NAMES".Split(','))
+{
+    var file=pair.Split(':')[0];var label=pair.Split(':')[1];
+    var data=JObject.Parse(File.ReadAllText(dir+"/"+file+".json"));var names=data["names"].Select(x=>(string)x).ToArray();
+    string kit=res+label+"Kit.asset";
+    var old=AssetDatabase.LoadAllAssetsAtPath(kit).OfType<Mesh>().ToDictionary(x=>x.name,x=>x);
+    Mesh first=null;var root=new GameObject(label+"Fighter");int tris=0;
+    for(int i=0;i<names.Length;i++)
+    {
+        var d=data["meshes"][i];float[] F(string key)=>d[key].Select(x=>(float)x).ToArray();
+        var v=F("v");var n=F("n");var uv=F("uv");
+        string id=label+" "+names[i];bool made=!old.TryGetValue(id,out var mesh);
+        if(made)mesh=new Mesh{name=id};else mesh.Clear();
+        mesh.vertices=Enumerable.Range(0,v.Length/3).Select(k=>new Vector3(v[k*3],v[k*3+1],v[k*3+2])).ToArray();
+        mesh.normals=Enumerable.Range(0,n.Length/3).Select(k=>new Vector3(n[k*3],n[k*3+1],n[k*3+2])).ToArray();
+        mesh.uv=Enumerable.Range(0,uv.Length/2).Select(k=>new Vector2(uv[k*2],uv[k*2+1])).ToArray();
+        mesh.triangles=d["t"].Select(x=>(int)x).ToArray();mesh.RecalculateBounds();
+        if(made){if(!first&&old.Count==0)AssetDatabase.CreateAsset(mesh,kit);else AssetDatabase.AddObjectToAsset(mesh,kit);}
+        if(!first)first=mesh;EditorUtility.SetDirty(mesh);tris+=mesh.triangles.Length/3;
+        var part=new GameObject(names[i]);bool face=names[i].StartsWith("Face");
+        bool loose=names[i]=="Dangle";
+        part.transform.SetParent(face||loose?root.transform.Find("Head"):root.transform,false);
+        part.AddComponent<MeshFilter>().sharedMesh=mesh;if(loose)part.transform.localPosition=new Vector3(0,.2f,0);var r=part.AddComponent<MeshRenderer>();r.sharedMaterial=mats[0];
+        // A face lies on the head, so its own shadow would add work and show nothing.
+        if(face){r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;part.SetActive(names[i]=="FaceCalm");}
+    }
+    foreach(var gone in old.Where(o=>!names.Contains(o.Key.Substring(label.Length+1))).Select(o=>o.Value).ToArray())Object.DestroyImmediate(gone,true);
+    PrefabUtility.SaveAsPrefabAsset(root,res+label+"Fighter.prefab");Object.DestroyImmediate(root);log+=label+" "+names.Length+" meshes "+tris+" triangles; ";
+}
+AssetDatabase.SaveAssets();return log;

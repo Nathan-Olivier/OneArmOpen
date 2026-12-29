@@ -1,0 +1,6 @@
+rejoin0 guest: visit 0 jab True moved True ahead True pending 0 ping 18.932
+rejoin0 guest: visit 1 jab True moved True ahead True pending 0 ping 17.586
+rejoin0 guest: visit 2 jab True moved True ahead True pending 0 ping 17.244
+rejoin guest: visit 0 jab True moved True ahead True pending 0 ping 146.274
+rejoin guest: visit 1 jab True moved True ahead True pending 0 ping 147.712
+rejoin guest: visit 2 jab True moved True ahead True pending 0 ping 145.621

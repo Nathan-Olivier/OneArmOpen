@@ -1,0 +1,91 @@
+#if DEVELOPMENT_BUILD
+using System;
+using System.Collections;
+using UnityEngine;
+
+namespace OneArmOpen
+{
+    internal sealed partial class RingMatch { internal void Show(int winner,int seen) { Winner=winner; scouted=seen; settled=false; Offer(); } }
+
+    // Test only: pictures of the card screen, the icons and the cards worn on the fighters. -cardShots FOLDER
+    public sealed partial class RingGame
+    {
+        [DefaultExecutionOrder(1000)]
+        sealed class CardShots:MonoBehaviour
+        {
+            RingGame g; string dir; bool aside; int errors;
+            static string Arg(string name){var x=Environment.GetCommandLineArgs();int i=Array.IndexOf(x,name);return i>=0?(i+1<x.Length?x[i+1]:""):null;}
+            [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+            static void Begin(){if(Arg("-cardShots")!=null)new GameObject("Card shots").AddComponent<CardShots>();}
+            static int Set(params Perk[] all){int n=0;foreach(var p in all)n|=1<<(int)p;return n;}
+            IEnumerator Shot(string name){yield return new WaitForEndOfFrame();ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(dir,name+".png"));yield return null;yield return null;}
+            void Give(int who,int cards){var p=g.match.Players[who];p.Cards=cards;p.ResetCards();p.HP=p.MaxHP;p.Energy=p.MaxStamina;}
+            void Table(int winner,int seen,int mine,int theirs,int a,int b,int c)
+            {
+                var m=g.match;Give(0,mine);Give(1,theirs);m.Seed=5;m.Show(winner,seen);
+                if(a>=0)foreach(var p in m.Players){p.Offers[0]=a;p.Offers[1]=b;p.Offers[2]=c;}
+                g.CopyHostState();g.table=false;
+            }
+            IEnumerator Start()
+            {
+                Application.logMessageReceived+=(text,_,type)=>{if(type==LogType.Exception||type==LogType.Error)errors++;};
+                dir=Arg("-cardShots");System.IO.Directory.CreateDirectory(dir);
+                yield return new WaitForSecondsRealtime(1);
+                g=FindAnyObjectByType<RingGame>();g.shortIntro=true;g.localSkin=2;g.StartPractice();
+                while(g.phase!=RingMatch.Stage.Fighting)yield return null;
+                CombatRules.Now.chooseUpgrade=900;
+                Table(1,0,0,0,-1,0,0);
+                yield return new WaitForSecondsRealtime(.25f);yield return Shot("table-1-dealing");
+                yield return new WaitForSecondsRealtime(1.2f);yield return Shot("table-2-first");
+                g.focus=1;yield return new WaitForSecondsRealtime(.5f);yield return Shot("table-3-focus");
+                g.showMeters=true;yield return new WaitForSecondsRealtime(.6f);yield return Shot("table-3-readout");g.showMeters=false;
+                g.Take(1);yield return new WaitForSecondsRealtime(.35f);yield return Shot("table-4-taken");
+                int own=Set(Perk.Hammer,Perk.SlipStep,Perk.Glass),foe=Set(Perk.Concrete,Perk.Vampire,Perk.Payback);
+                for(int k=0;k<7;k++)
+                {
+                    Table(1,2,own,foe,k*3%20,(k*3+1)%20,(k*3+2)%20);
+                    yield return new WaitForSecondsRealtime(1.3f);yield return Shot("cards-"+k);
+                }
+                Table(0,1,own,foe,2,7,18);yield return new WaitForSecondsRealtime(1.3f);yield return Shot("table-5-watching");
+                foreach(var p in g.match.Players)if(p.Choice==RingMatch.Choosing)p.Choice=1;
+                yield return new WaitForSecondsRealtime(.4f);yield return Shot("table-6-rival-took");
+                while(g.phase!=RingMatch.Stage.Fighting)yield return null;
+                still=true;
+                var sets=new[]{Set(Perk.Hammer,Perk.SlipStep,Perk.PerfectBlock,Perk.Glass),Set(Perk.Spring,Perk.Bulldozer,Perk.Bouncy,Perk.NotDead),Set(Perk.Hook,Perk.RopeRocket,Perk.Showboat,Perk.Cornered),
+                    Set(Perk.OpenHand,Perk.Concrete,Perk.Payback,Perk.Jack),Set(Perk.Haymaker,Perk.Feather,Perk.Vampire),Set(Perk.DrumRoll,Perk.SlipStep,Perk.Bouncy,Perk.Cornered),0};
+                for(int k=0;k<sets.Length;k++)
+                {
+                    Give(0,sets[(k+1)%sets.Length]);Give(1,sets[k]);
+                    if(k==2){g.match.Players[1].Armed=9;g.match.Players[1].HP=30;}
+                    if(k==3)g.match.Players[1].GuardCount=20;
+                    aside=false;yield return new WaitForSecondsRealtime(.7f);yield return Shot("worn-"+k+"-own");
+                    aside=true;g.outside=true;yield return new WaitForSecondsRealtime(.4f);yield return Shot("worn-"+k+"-side");g.outside=false;
+                }
+                // Everything that can stand in the lower half at the same time.
+                Give(0,0);Give(1,0);g.showControls=true;aside=false;yield return new WaitForSecondsRealtime(.6f);yield return Shot("list-fight");
+                g.showMeters=true;yield return new WaitForSecondsRealtime(.6f);yield return Shot("list-readout");
+                g.match.Players[0].Knock(Vector3.left,1);yield return new WaitForSecondsRealtime(.5f);yield return Shot("list-down-readout");
+                g.showMeters=false;yield return new WaitForSecondsRealtime(.3f);yield return Shot("list-down");
+                g.showControls=false;yield return new WaitForSecondsRealtime(.3f);yield return Shot("down");
+                System.IO.File.WriteAllText(System.IO.Path.Combine(dir,"log.txt"),"errors "+errors);
+                yield return new WaitForSecondsRealtime(.3f);Application.Quit();
+            }
+            bool still;
+            void FixedUpdate()
+            {
+                if(!still||g==null)return;
+                // Nobody moves: place both, facing each other.
+                var a=g.match.Players[0];var b=g.match.Players[1];
+                a.Position=new Vector3(-.95f,0,0);b.Position=new Vector3(.95f,0,0);a.Velocity=b.Velocity=Vector3.zero;b.Pending=null;b.Input=Vector2.zero;b.Swing=0;b.Grip=0;a.Stun=b.Stun=0;g.yaw=90;g.pitch=8;g.localMove=Vector2.zero;
+                g.botDelay=9;b.GuardHeld=false;
+            }
+            void LateUpdate()
+            {
+                if(!aside||g==null)return;
+                var foe=g.shown[1];
+                g.ringCamera.transform.position=foe+new Vector3(-1.75f,1.45f,-1.75f);g.ringCamera.transform.LookAt(foe+Vector3.up*.85f);g.ringCamera.fieldOfView=46;
+            }
+        }
+    }
+}
+#endif

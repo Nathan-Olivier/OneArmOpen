@@ -1,0 +1,7 @@
+Who wins random scripted fights. Five sets of random numbers, each played both ways round, two runs.
+ping 0: host 21 guest 18
+ping 60: host 23 guest 15
+ping 150: host 25 guest 11
+ping 150: host 25 guest 9
+ping 300: host 30 guest 1
+ping 300: host 26 guest 6

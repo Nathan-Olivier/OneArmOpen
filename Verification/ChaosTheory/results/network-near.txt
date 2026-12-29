@@ -1,0 +1,10 @@
+near0: -10cm/1.00 Clean 0 | -2cm/1.00 Clean 0 | +1cm/1.00 Miss 0 | +6cm/1.00 Miss 0 | +11cm/1.00 Miss 0 | +16cm/1.00 Miss 0 | +21cm/1.00 Miss 0 | +26cm/1.00 Miss 0 | +32cm/1.00 Miss 0 | +40cm/1.00 Miss 0
+near1: -8cm/1.00 Clean 1 | -0cm/1.00 Clean 1 | -1cm/1.00 Miss 3 | +4cm/1.00 Miss 1 | +9cm/1.00 Miss 1 | +14cm/1.00 Miss 1 | +19cm/1.00 Miss 1 | +24cm/1.00 Miss 1 | +30cm/1.00 Miss 1 | +38cm/1.00 Miss 1
+near2: -9cm/1.00 Clean 1 | -1cm/1.00 Clean 1 | -0cm/1.00 Miss 2 | +5cm/1.00 Miss 1 | +10cm/1.00 Miss 1 | +15cm/1.00 Miss 1 | +20cm/1.00 Miss 1 | +25cm/1.00 Miss 1 | +31cm/1.00 Miss 1 | +39cm/1.00 Miss 1
+near3: -8cm/1.00 Clean 1 | -0cm/1.00 Clean 1 | -1cm/1.00 Miss 1 | +4cm/1.00 Miss 1 | +9cm/1.00 Miss 1 | +14cm/1.00 Miss 1 | +19cm/1.00 Miss 3 | +24cm/1.00 Miss 1 | +30cm/1.00 Miss 1 | +38cm/1.00 Miss 1
+near4: -7cm/1.00 Clean 1 | +1cm/1.00 Clean 1 | -4cm/1.00 Miss 6 | +1cm/1.00 Miss 1 | +6cm/1.00 Miss 5 | +11cm/1.00 Miss 11 | +16cm/1.00 Miss 6 | +21cm/1.00 Miss 5 | +27cm/1.00 Miss 6 | +35cm/1.00 Miss 1
+near5: -5cm/1.00 Clean 3 | +4cm/1.00 Clean 3 | -5cm/1.00 Miss 5 | -0cm/1.00 Miss 5 | +5cm/1.00 Miss 5 | +10cm/1.00 Miss 5 | +15cm/1.00 Miss 9 | +20cm/1.00 Miss 5 | +26cm/1.00 Miss 5 | +34cm/1.00 Miss 5
+nearA: -28cm/0.82 Miss 15 | -28cm/0.80 Miss 15 | -28cm/0.77 Miss 14 | -28cm/0.74 Miss 6 | -28cm/0.71 Miss 1 | -27cm/0.68 Miss 1 | -27cm/0.65 Miss 1 | -27cm/0.62 Miss 1 | -27cm/0.58 Miss 1 | -27cm/0.55 Miss 1
+nearP: -21cm/1.00 Clean 1 | -21cm/1.00 Clean 1 | -21cm/1.00 Clean 1 | -21cm/1.00 Clean 1 | -21cm/1.00 Clean 1 | -29cm/1.00 Miss 15 | -29cm/1.00 Miss 3 | -29cm/1.00 Miss 1 | -29cm/1.00 Miss 1 | -29cm/1.00 Miss 1
+missed: 63 punches, correction median 1 cm, worst 15 cm (nearA, -28 cm from reach), largest frame step 7 cm; over 30 cm: 0
+landed or blocked: 17 punches, correction median 1 cm, worst 3 cm (near5, +4 cm from reach), largest frame step 1 cm; over 30 cm: 0

@@ -1,0 +1,24 @@
+just got up, Feather, rival still: 0 of 60 pushed out in 5 s, 0 rams
+just got up, Feather, rival forward: 0 of 60 pushed out in 5 s, 0 rams
+just got up, Feather, rival back: 22 of 60 pushed out in 5 s, 21 rams
+just got up, Feather, rival forward late: 0 of 60 pushed out in 5 s, 0 rams
+just got up, Bulldozer, rival still: 0 of 60 pushed out in 5 s, 0 rams
+just got up, Bulldozer, rival forward: 0 of 60 pushed out in 5 s, 0 rams
+just got up, Bulldozer, rival back: 21 of 60 pushed out in 5 s, 24 rams
+just got up, Bulldozer, rival forward late: 0 of 60 pushed out in 5 s, 0 rams
+just got up, no card, rival still: 0 of 60 pushed out in 5 s, 0 rams
+just got up, no card, rival forward: 0 of 60 pushed out in 5 s, 0 rams
+just got up, no card, rival back: 21 of 60 pushed out in 5 s, 22 rams
+just got up, no card, rival forward late: 0 of 60 pushed out in 5 s, 0 rams
+standing, Feather, rival still: 0 of 60 pushed out in 5 s, 60 rams
+standing, Feather, rival forward: 0 of 60 pushed out in 5 s, 60 rams
+standing, Feather, rival back: 25 of 60 pushed out in 5 s, 55 rams
+standing, Feather, rival forward late: 0 of 60 pushed out in 5 s, 60 rams
+standing, Bulldozer, rival still: 0 of 60 pushed out in 5 s, 60 rams
+standing, Bulldozer, rival forward: 0 of 60 pushed out in 5 s, 60 rams
+standing, Bulldozer, rival back: 13 of 60 pushed out in 5 s, 55 rams
+standing, Bulldozer, rival forward late: 0 of 60 pushed out in 5 s, 60 rams
+standing, no card, rival still: 0 of 60 pushed out in 5 s, 60 rams
+standing, no card, rival forward: 0 of 60 pushed out in 5 s, 60 rams
+standing, no card, rival back: 26 of 60 pushed out in 5 s, 56 rams
+standing, no card, rival forward late: 0 of 60 pushed out in 5 s, 60 rams

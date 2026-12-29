@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 059b266065a4646f59f2ac2ad08bd224, type: 3}
+  m_Name: RubberBones
+  m_EditorClassIdentifier: Assembly-CSharp::OneArmOpen.RubberBonesSettings
+  drives:
+    braking: 28
+    acceleration: 55
+    runningStep: 0.13
+    stepLift: 0.22
+    catchThreshold: 0.142
+    weightShift: 0.078
+    recovery: 65
+    recoveryDamping: 8.5
+    hipSpring: 128
+    torsoSpring: 310
+    punchTwist: 25
+    inertia: 1
+    neck: 190
+    core: 395
+    arm: 1450
+    legs: 890
+    damping: 0.7
+    compliance: 1
+    iterations: 4

@@ -1,0 +1,20 @@
+ping0: AGREE on 89 events; matches finished host 2 guest 2; rematches host 2 guest 2; errors 0
+    round 11 MATCH 1 over score 9-2 winner 0
+    round 1 REMATCH starts score 0-0 cards 0/0
+    round 15 MATCH 2 over score 6-9 winner 1
+    round 1 REMATCH starts score 0-0 cards 0/0
+ping100: AGREE on 84 events; matches finished host 2 guest 2; rematches host 2 guest 2; errors 0
+    round 13 MATCH 1 over score 9-4 winner 0
+    round 1 REMATCH starts score 0-0 cards 0/0
+    round 14 MATCH 2 over score 9-5 winner 0
+    round 1 REMATCH starts score 0-0 cards 0/0
+ping300: AGREE on 70 events; matches finished host 2 guest 2; rematches host 2 guest 2; errors 0
+    round 10 MATCH 1 over score 9-1 winner 0
+    round 1 REMATCH starts score 0-0 cards 0/0
+    round 11 MATCH 2 over score 9-2 winner 0
+    round 1 REMATCH starts score 0-0 cards 0/0
+ping300_bad: AGREE on 86 events; matches finished host 2 guest 2; rematches host 2 guest 2; errors 0
+    round 11 MATCH 1 over score 9-2 winner 0
+    round 1 REMATCH starts score 0-0 cards 0/0
+    round 11 MATCH 2 over score 9-2 winner 0
+    round 1 REMATCH starts score 0-0 cards 0/0

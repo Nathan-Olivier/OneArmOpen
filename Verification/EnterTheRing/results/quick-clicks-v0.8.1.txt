@@ -1,0 +1,23 @@
+Clicks sent the way v0.8.0 did:
+CASE combo punches drawn 32; changed into another punch while drawn 0; host threw 3; ping 16.732
+CASE combo punches drawn 36; changed into another punch while drawn 0; host threw 3; ping 172.15
+CASE combo punches drawn 45; changed into another punch while drawn 1; host threw 3; ping 320.643
+CASE throw old clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 16.934
+CASE throw old clicks held 8 of 8; hand holds again after two clicks 8; second click punched 0; ping 168.041
+CASE throw old clicks held 8 of 8; hand holds again after two clicks 8; second click punched 0; ping 318.06
+CASE throw old clicks held 8 of 8; hand holds again after two clicks 8; second click punched 0; ping 337.248
+CASE throwrope old clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 16.862
+CASE throwrope old clicks held 8 of 8; hand holds again after two clicks 8; second click punched 0; ping 167.094
+CASE throwrope old clicks held 8 of 8; hand holds again after two clicks 8; second click punched 0; ping 319.728
+
+v0.8.1:
+CASE combo punches drawn 33; changed into another punch while drawn 0; host threw 3; ping 17.553
+CASE combo punches drawn 43; changed into another punch while drawn 0; host threw 3; ping 168.033
+CASE combo punches drawn 36; changed into another punch while drawn 0; host threw 3; ping 318.223
+CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 18.025
+CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 173.524
+CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 317.626
+CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 344.053
+CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 16.82
+CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 167.903
+CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 317.447

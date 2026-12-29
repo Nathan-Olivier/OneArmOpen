@@ -1,0 +1,108 @@
+rejoin guest: visit 0 jab True moved True ahead True pending 0 ping 144.991
+rejoin guest: visit 1 jab True moved True ahead True pending 0 ping 144.603
+rejoin guest: visit 2 jab True moved True ahead True pending 0 ping 138.18
+glove150_jit30 host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+glove150_jit30 host: round 2 winner 1 causes Health/None hp 0/29 attacks 6/6 score 1-1
+glove150_jit30 host: round 3 winner 0 causes None/Health hp 31/0 attacks 4/1 score 2-1
+glove150_jit30 host: round 4 winner 0 causes None/Health hp 45/0 attacks 5/3 score 3-1
+glove150_jit30 host: BRAWL frames 1647 punches 19 in range 16 missed 3 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+glove150_jit30 guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+glove150_jit30 guest: round 2 winner 1 causes Health/None hp 0/29 attacks 6/6 score 1-1
+glove150_jit30 guest: round 3 winner 0 causes None/Health hp 31/0 attacks 4/1 score 2-1
+glove150_jit30 guest: round 4 winner 0 causes None/Health hp 45/0 attacks 5/3 score 3-1
+glove150_jit30 guest: GLOVE punches on host 10 never drawn 0 starts drawn 11 for 10 different clicks
+glove150_jit30 guest: BRAWL frames 1642 punches 11 in range 10 missed 4 jumps 0 predicted 63% correction cm median 2.21 p95 15.483 max 71.793 ping 192.989 jitter 27.197
+glove150_jit30 numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.002
+brawl300_5 host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+brawl300_5 host: round 2 winner 0 causes None/Health hp 18/0 attacks 5/2 score 2-0
+brawl300_5 host: round 3 winner 0 causes None/Health hp 18/0 attacks 5/4 score 3-0
+brawl300_5 host: BRAWL frames 1732 punches 22 in range 21 missed 4 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+brawl300_5 guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+brawl300_5 guest: round 2 winner 0 causes None/Health hp 18/0 attacks 5/2 score 2-0
+brawl300_5 guest: round 3 winner 0 causes None/Health hp 18/0 attacks 5/4 score 3-0
+brawl300_5 guest: GLOVE punches on host 0 never drawn 0 starts drawn 0 for 0 different clicks
+brawl300_5 guest: BRAWL frames 1727 punches 15 in range 10 missed 4 jumps 0 predicted 60% correction cm median 4.701 p95 34.168 max 94.838 ping 338.132 jitter 21.427
+brawl300_5 numbers AGREE on 18, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000
+glove300 host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+glove300 host: round 2 winner 0 causes None/Health hp 26/0 attacks 6/2 score 2-0
+glove300 host: round 3 winner 0 causes None/Health hp 45/0 attacks 5/0 score 3-0
+glove300 host: round 4 winner 0 causes None/Health hp 20/0 attacks 5/2 score 4-0
+glove300 host: BRAWL frames 1685 punches 20 in range 18 missed 3 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+glove300 guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+glove300 guest: round 2 winner 0 causes None/Health hp 26/0 attacks 6/2 score 2-0
+glove300 guest: round 3 winner 0 causes None/Health hp 45/0 attacks 5/0 score 3-0
+glove300 guest: round 4 winner 0 causes None/Health hp 20/0 attacks 5/2 score 4-0
+glove300 guest: GLOVE punches on host 4 never drawn 0 starts drawn 7 for 7 different clicks
+glove300 guest: BRAWL frames 1687 punches 8 in range 4 missed 1 jumps 0 predicted 39% correction cm median 4.469 p95 28.204 max 84.874 ping 317.982 jitter 16.969
+brawl300_1 host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+brawl300_1 host: round 2 winner 0 causes None/Health hp 45/0 attacks 5/3 score 2-0
+brawl300_1 host: round 3 winner 0 causes None/Health hp 38/0 attacks 5/2 score 3-0
+brawl300_1 host: round 4 winner 0 causes None/Health hp 45/0 attacks 5/1 score 4-0
+brawl300_1 host: BRAWL frames 1551 punches 22 in range 22 missed 2 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+brawl300_4 host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+brawl300_4 host: round 2 winner 1 causes Health/None hp 0/30 attacks 3/5 score 1-1
+brawl300_4 host: round 3 winner 0 causes None/Health hp 45/0 attacks 5/1 score 2-1
+brawl300_4 host: BRAWL frames 1730 punches 21 in range 19 missed 6 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+glove300 numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000
+brawl300_1 guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+brawl300_1 guest: round 2 winner 0 causes None/Health hp 45/0 attacks 5/3 score 2-0
+brawl300_1 guest: round 3 winner 0 causes None/Health hp 38/0 attacks 5/2 score 3-0
+brawl300_1 guest: round 4 winner 0 causes None/Health hp 45/0 attacks 5/1 score 4-0
+brawl300_1 guest: GLOVE punches on host 0 never drawn 0 starts drawn 0 for 0 different clicks
+brawl300_1 guest: BRAWL frames 1550 punches 8 in range 5 missed 4 jumps 0 predicted 40% correction cm median 4.268 p95 24.277 max 62.42 ping 320.822 jitter 14.164
+brawl300_4 guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+brawl300_4 guest: round 2 winner 1 causes Health/None hp 0/30 attacks 3/5 score 1-1
+brawl300_4 guest: round 3 winner 0 causes None/Health hp 45/0 attacks 5/1 score 2-1
+brawl300_4 guest: GLOVE punches on host 0 never drawn 0 starts drawn 0 for 0 different clicks
+brawl300_4 guest: BRAWL frames 1729 punches 10 in range 8 missed 4 jumps 0 predicted 39% correction cm median 3.947 p95 30.143 max 75.77 ping 332.789 jitter 24.38
+brawl300_4 numbers AGREE on 18, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000
+brawl300_1 numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000
+brawl300_2 host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+brawl300_2 host: round 2 winner 0 causes None/Health hp 18/0 attacks 7/3 score 2-0
+brawl300_2 host: round 3 winner 0 causes None/Health hp 23/0 attacks 8/6 score 3-0
+brawl300_2 host: BRAWL frames 1731 punches 19 in range 19 missed 7 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+brawl300_2 guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+brawl300_2 guest: round 2 winner 0 causes None/Health hp 18/0 attacks 7/3 score 2-0
+brawl300_2 guest: round 3 winner 0 causes None/Health hp 23/0 attacks 8/6 score 3-0
+brawl300_2 guest: GLOVE punches on host 0 never drawn 0 starts drawn 0 for 0 different clicks
+brawl300_2 guest: BRAWL frames 1730 punches 15 in range 8 missed 4 jumps 0 predicted 51% correction cm median 3.421 p95 21.326 max 87.143 ping 323.458 jitter 14.722
+glove100 host: round 1 winner 0 causes None/Health hp 29/0 attacks 4/1 score 1-0
+glove100 host: round 2 winner 0 causes None/Health hp 8/0 attacks 6/4 score 2-0
+glove100 host: round 3 winner 1 causes Health/None hp 0/29 attacks 3/8 score 2-1
+glove100 host: BRAWL frames 1731 punches 17 in range 17 missed 2 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+glove100 guest: round 1 winner 0 causes None/Health hp 29/0 attacks 4/1 score 1-0
+glove100 guest: round 2 winner 0 causes None/Health hp 8/0 attacks 6/4 score 2-0
+glove100 guest: round 3 winner 1 causes Health/None hp 0/29 attacks 3/8 score 2-1
+glove100 guest: GLOVE punches on host 13 never drawn 0 starts drawn 13 for 13 different clicks
+glove100 guest: BRAWL frames 1731 punches 13 in range 11 missed 4 jumps 0 predicted 60% correction cm median 1.014 p95 6.892 max 61.198 ping 117.345 jitter 13.663
+brawl300_3 host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/1 score 1-0
+brawl300_3 host: round 2 winner 0 causes None/Health hp 30/0 attacks 6/2 score 2-0
+brawl300_3 host: round 3 winner 0 causes None/Health hp 5/0 attacks 5/6 score 3-0
+brawl300_3 host: round 4 winner 0 causes None/Health hp 45/0 attacks 3/1 score 4-0
+brawl300_3 host: BRAWL frames 1549 punches 18 in range 17 missed 2 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+brawl300_2 numbers AGREE on 18, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.002
+brawl300_3 guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/1 score 1-0
+brawl300_3 guest: round 2 winner 0 causes None/Health hp 30/0 attacks 6/2 score 2-0
+brawl300_3 guest: round 3 winner 0 causes None/Health hp 5/0 attacks 5/6 score 3-0
+brawl300_3 guest: round 4 winner 0 causes None/Health hp 45/0 attacks 3/1 score 4-0
+brawl300_3 guest: GLOVE punches on host 0 never drawn 0 starts drawn 0 for 0 different clicks
+brawl300_3 guest: BRAWL frames 1550 punches 13 in range 8 missed 4 jumps 0 predicted 51% correction cm median 2.271 p95 21.729 max 70.342 ping 327.968 jitter 13.347
+glove100 numbers AGREE on 18, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.001
+brawl300_3 numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000
+relay host: relay asia-south1 Friend joined. Start when you're ready.
+relay host: round 1 winner 0 causes None/Health hp 37/0 attacks 5/1 score 1-0
+relay host: round 2 winner 0 causes None/Health hp 29/0 attacks 6/5 score 2-0
+relay host: round 3 winner 0 causes None/Health hp 5/0 attacks 8/5 score 3-0
+relay host: BRAWL frames 1794 punches 19 in range 18 missed 5 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+relay guest: relay  Finding your friend's match…
+relay guest: round 1 winner 0 causes None/Health hp 37/0 attacks 5/1 score 1-0
+relay guest: round 2 winner 0 causes None/Health hp 29/0 attacks 6/5 score 2-0
+relay guest: round 3 winner 0 causes None/Health hp 5/0 attacks 8/5 score 3-0
+relay guest: GLOVE punches on host 0 never drawn 0 starts drawn 0 for 0 different clicks
+relay guest: BRAWL frames 1794 punches 12 in range 9 missed 2 jumps 0 predicted 58% correction cm median 2.637 p95 21.298 max 115.666 ping 285.794 jitter 16.501
+repeat 1 guest: GLOVE punches on host 10 never drawn 0 starts drawn 10 for 10 different clicks
+repeat 1 guest: GLOVE punches on host 10 never drawn 0 starts drawn 11 for 11 different clicks
+repeat 1 guest: GLOVE punches on host 9 never drawn 0 starts drawn 12 for 12 different clicks
+repeat 2 guest: GLOVE punches on host 15 never drawn 0 starts drawn 16 for 16 different clicks
+repeat 2 guest: GLOVE punches on host 11 never drawn 0 starts drawn 13 for 13 different clicks
+repeat 2 guest: GLOVE punches on host 9 never drawn 0 starts drawn 9 for 9 different clicks

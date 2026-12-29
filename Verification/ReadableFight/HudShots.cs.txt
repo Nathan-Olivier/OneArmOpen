@@ -1,0 +1,110 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+// Test script, not part of the game. Copy to Assets/OneArmOpen/HudShots.cs for a development build, then remove it.
+// -hudShots DIR [-hudSizes 1280x720,1024x768]   one player against a frozen CPU
+// -hudShots DIR -hudExtra      the F1 list beside other things, and the last hit of a round
+// -hudShots DIR -hudHost PORT | -hudJoin PORT   the same scenes on two screens
+namespace OneArmOpen
+{
+    public sealed partial class RingGame
+    {
+        sealed class HudShots : MonoBehaviour
+        {
+            RingGame g; string dir; bool pair, host; int scene=-1; string size="";
+            static string Arg(string name){var a=Environment.GetCommandLineArgs();int i=Array.IndexOf(a,name);return i>=0&&i+1<a.Length?a[i+1]:null;}
+            [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+            static void Begin(){if(Arg("-hudShots")!=null)new GameObject("Hud shots").AddComponent<HudShots>();}
+            static readonly string[] Names={"01-jab","02-heavy","03-blocked","04-counter","05-stagger","06-knockdown","07-hurt-light","08-hurt-heavy","09-tired-hurt-stunned","10-down","11-rising","12-paused","13-edge","14-lost-on-the-floor","15-two-hits-together","16-choosing"};
+            static readonly float[] Shot={.3f,.62f,.45f,.55f,.35f,.45f,.3f,.6f,.5f,1.3f,.5f,.4f,.35f,.6f,.35f,3.4f};
+            void Place(float gap)
+            {
+                var m=g.match;for(int i=0;i<2;i++){var p=m.Players[i];p.ResetBody();p.Position=new Vector3(i==0?-gap*.5f:gap*.5f,0,0);p.Velocity=p.Tilt=p.TiltRate=Vector3.zero;p.Facing=i==0?Vector3.right:Vector3.left;p.HP=RingMatch.Health;p.Energy=RingMatch.MaxEnergy;p.Swing=p.Recover=p.Teeter=p.RestDelay=0;p.Grip=0;p.Input=Vector2.zero;p.GuardHeld=p.Guard=false;p.Pitch=8;}
+            }
+            // On the host. a is the host's fighter, b the rival.
+            void Stage(int n)
+            {
+                var m=g.match;var a=m.Players[0];var b=m.Players[1];Place(1.5f);
+                switch(n)
+                {
+                    case 0:b.Energy=10;m.Queue(0,RingMatch.Move.Jab);break;
+                    case 1:b.Energy=10;b.RestDelay=2;m.Queue(0,RingMatch.Move.PowerDown);a.Charge=.9f;StartCoroutine(Later(.1f,()=>m.Queue(0,RingMatch.Move.PowerUp)));break;
+                    case 2:b.GuardHeld=b.Guard=true;m.Queue(0,RingMatch.Move.Hook);break;
+                    case 3:b.Energy=10;b.Open=1;m.Queue(0,RingMatch.Move.Punch);break;
+                    case 4:b.Wobble(1.4f);break;
+                    case 5:b.Unbalance(Vector3.right,9);break;
+                    case 6:m.Queue(1,RingMatch.Move.Jab);break;
+                    case 7:m.Queue(1,RingMatch.Move.PowerDown);b.Charge=.9f;StartCoroutine(Later(.1f,()=>m.Queue(1,RingMatch.Move.PowerUp)));break;
+                    case 8:foreach(var p in m.Players){p.HP=41;p.Energy=6;p.RestDelay=3;p.Stun=62;p.Gear=Kit.Hammer;p.Cards=0b100101101;p.Body.LastZone=0;p.Body.Injury[0]=70;p.Body.Injury[6]=44;p.Body.Injury[3]=33;p.Body.Injury[10]=58;p.Wobble(2);}break;
+                    case 9:a.Unbalance(Vector3.left,9);a.Progress=7;a.Down=5.2f;break;
+                    case 10:a.Unbalance(Vector3.left,5.6f);a.Progress=a.Need;break;
+                    case 12:a.Position=new Vector3(6.62f,0,0);a.Teeter=.5f;StartCoroutine(Later(.45f,()=>Place(1.5f)));break;
+                    case 14:foreach(var p in m.Players){p.HP-=25;p.HitCount+=2;p.HitTotal=p.HitTotal+25&255;p.HitResult=Result.Clean;p.HitDepth=2;p.Body.LastZone=0;p.HitSpot=Vector3.zero;}break;
+                    // Longer than the shipped time, on the host only: both screens must count the same.
+                    case 15:m.DraftEnabled=true;CombatRules.Now=new CombatRules{chooseUpgrade=25};b.HP=0;break;
+                    case 13:m.DraftEnabled=false;a.Unbalance(Vector3.left,9);a.Down=.1f;break;
+                }
+            }
+            IEnumerator Hold(float t,float yaw){float t0=Time.unscaledTime;while(Time.unscaledTime-t0<t){g.yaw=yaw;g.pitch=8;yield return null;}}
+            IEnumerator Extra()
+            {
+                var m=g.match;var a=m.Players[0];var b=m.Players[1];
+                g.showControls=true;
+                foreach(bool meters in new[]{false,true}){Place(1.5f);g.showMeters=meters;yield return Hold(.5f,0);Save(meters?"17-list-readout-rival":"17-list-rival");yield return null;}
+                g.showControls=g.showMeters=false;
+                Place(1.5f);b.HP=5;b.Energy=10;a.Charge=.9f;m.Queue(0,RingMatch.Move.PowerDown);yield return Hold(.1f,90);m.Queue(0,RingMatch.Move.PowerUp);
+                float t1=Time.unscaledTime;while(m.Phase==RingMatch.Stage.Fighting&&Time.unscaledTime-t1<2)yield return Hold(.01f,90);yield return Hold(.15f,90);Save("18-last-hit");yield return null;
+                while(m.Phase!=RingMatch.Stage.Fighting){if(m.Phase==RingMatch.Stage.Draft)g.SendAction(RingMatch.Move.First);yield return Hold(.05f,90);}
+                m.Score[0]=m.TargetWins-1;b.HP=0;yield return Hold(.6f,90);g.showControls=true;yield return Hold(.2f,90);Save("19-after-match-list");yield return null;
+                g.showMeters=true;yield return Hold(.2f,90);Save("19-after-match-list-readout");yield return null;g.showControls=g.showMeters=false;
+                g.Leave();yield return new WaitForSecondsRealtime(.6f);foreach(bool local in new[]{false,true}){g.showLocal=local;g.status=g.Refusal("[Netcode] "+OtherSettings+" Host 3F2A");yield return new WaitForSecondsRealtime(.2f);Save(local?"20-refused-local":"20-refused");yield return null;}g.showLocal=false;
+            }
+            IEnumerator Later(float t,Action act){yield return new WaitForSeconds(t);act();}
+            void FixedUpdate(){if(g==null)return;g.botDelay=99;if(g.practice){var b=g.match.Players[1];b.Input=Vector2.zero;b.Position=new Vector3(b.Position.x,b.Position.y,0);}}
+            void Update(){foreach(var s in FindObjectsByType<AudioSource>())heard|=s.isPlaying;}
+            bool heard;
+            void Look(){g.yaw=pair&&!host?-90:90;g.pitch=8;}
+            void Save(string name){ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(dir,name+(size==""?"":"-"+size)+(pair?host?"-host":"-guest":"")+".png"));}
+            IEnumerator Scenes(int from,int to)
+            {
+                for(int n=from;n<to;n++)
+                {
+                    float t0=Time.unscaledTime;
+                    if(host||!pair)Stage(n);
+                    g.freePointer=n==11;
+                    while(Time.unscaledTime-t0<Shot[n]+(pair&&!host?.05f:0)){Look();yield return null;}
+                    Save(Names[n]);yield return null;yield return null;
+                    while(Time.unscaledTime-t0<(n==13?3.6f:n==15?3.6f:n==1||n==7?1.9f:1.5f)){Look();yield return null;}
+                }
+            }
+            IEnumerator Start()
+            {
+                dir=Arg("-hudShots");System.IO.Directory.CreateDirectory(dir);g=FindAnyObjectByType<RingGame>();
+                Application.runInBackground=true;string port=Arg("-hudHost")??Arg("-hudJoin");pair=port!=null;host=Arg("-hudHost")!=null;
+                PlayerPrefs.SetInt("recover.hold",0);g.holdRecover=false;g.showMeters=Arg("-hudMeters")!=null;g.shake=2;
+                yield return new WaitForSecondsRealtime(1);
+                if(pair)
+                {
+                    g.address="127.0.0.1";g.portText=port;if(!host)yield return new WaitForSecondsRealtime(1);g.upgrades=false;g.StartSession(host);
+                    while(g.phase!=RingMatch.Stage.Fighting){g.freePointer=false;yield return null;}
+                    yield return new WaitForSecondsRealtime(.3f);yield return Scenes(0,Names.Length);
+                }
+                else
+                {
+                    foreach(string s in (Arg("-hudSizes")??"1280x720").Split(','))
+                    {
+                        var wh=s.Split('x');Screen.SetResolution(int.Parse(wh[0]),int.Parse(wh[1]),FullScreenMode.Windowed);size=s;yield return new WaitForSecondsRealtime(.8f);
+                        if(s==(Arg("-hudSizes")??"1280x720").Split(',')[0]){Save("00-menu");yield return null;}
+                        g.upgrades=true;g.StartPractice();yield return new WaitForSecondsRealtime(.4f);g.freePointer=false;yield return null;Save("00-ready");
+                        while(g.phase!=RingMatch.Stage.Fighting){g.freePointer=false;yield return null;}
+                        if(Array.IndexOf(Environment.GetCommandLineArgs(),"-hudExtra")>=0){yield return Extra();g.Leave();yield return new WaitForSecondsRealtime(.3f);continue;}
+                        yield return Scenes(Arg("-hudFrom")!=null?int.Parse(Arg("-hudFrom")):0,Names.Length);
+                        g.Leave();yield return new WaitForSecondsRealtime(.3f);
+                    }
+                }
+                Debug.Log("HUD SOUND HEARD "+heard);Debug.Log("HUD SHOTS DONE");yield return new WaitForSecondsRealtime(.5f);Application.Quit();
+            }
+        }
+    }
+}

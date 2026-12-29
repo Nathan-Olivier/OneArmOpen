@@ -1,0 +1,61 @@
+using System; using System.Collections; using UnityEngine;
+namespace OneArmOpen
+{
+    // Copy into Assets/OneArmOpen as LeaveProbe.cs for a test build, remove afterwards.
+    // One copy hosts (-leaveHost PORT), one joins (-leaveJoin PORT). The host leaves in the middle of the fight.
+    // Then the guest hosts itself, and nobody joins. What each player reads on the way is written to the log.
+    // -leaveNobody PORT joins where nobody hosts.
+    public sealed partial class RingGame
+    {
+        sealed class LeaveProbe : MonoBehaviour
+        {
+            RingGame g; string role; string port;
+            [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+            static void Launch()
+            {
+                var args=Environment.GetCommandLineArgs();
+                foreach(var name in new[]{"-leaveHost","-leaveJoin","-leaveNobody"})
+                {
+                    int at=Array.IndexOf(args,name); if(at<0) continue;
+                    var p=new GameObject("LeaveProbe").AddComponent<LeaveProbe>(); p.role=name; p.port=args[at+1]; DontDestroyOnLoad(p.gameObject);
+                }
+            }
+            void Say(string text) => Debug.Log("LEAVE "+role.Substring(6)+" "+text);
+            IEnumerator Start()
+            {
+                while(!(g=FindAnyObjectByType<RingGame>())) yield return null;
+                Application.targetFrameRate=60;
+                yield return new WaitForSecondsRealtime(1);
+                g.portText=port; bool host=role=="-leaveHost";
+                g.localSkin=host?0:2; g.skins[0]=g.localSkin; g.skins[1]=g.OtherSkin;
+                if(!host) yield return new WaitForSecondsRealtime(2);
+                g.StartSession(host);
+                float t0=Time.unscaledTime;
+                if(role=="-leaveNobody")
+                {
+                    while(g.network.IsListening && Time.unscaledTime-t0<20) yield return null;
+                    yield return new WaitForSecondsRealtime(1);
+                    Say("nobody there: "+g.status); Application.Quit(); yield break;
+                }
+                while(g.phase!=RingMatch.Stage.Fighting && Time.unscaledTime-t0<25) yield return null;
+                Say("fighting "+(g.phase==RingMatch.Stage.Fighting)+" skins "+g.skins[0]+","+g.skins[1]);
+                if(host)
+                {
+                    yield return new WaitForSecondsRealtime(2);
+                    g.Leave(); yield return new WaitForSecondsRealtime(2);
+                    Say("after leaving: "+g.status+" | phase "+g.phase+" listening "+g.network.IsListening);
+                    Application.Quit(); yield break;
+                }
+                while(g.phase!=RingMatch.Stage.Waiting && Time.unscaledTime-t0<45) yield return null;
+                yield return new WaitForSecondsRealtime(1);
+                Say("host gone: "+g.status+" | joined skins "+g.skins[0]+","+g.skins[1]);
+                g.portText=(int.Parse(port)+5).ToString();
+                g.skins[0]=3; // the fighter of an earlier host
+                bool started=g.StartSession(true); yield return new WaitForSecondsRealtime(1);
+                Say("hosting myself "+started+" with fighter "+g.skins[0]+", chosen "+g.localSkin+" | "+g.status);
+                g.Leave(); yield return new WaitForSecondsRealtime(1);
+                Say("after leaving: "+g.status); Application.Quit();
+            }
+        }
+    }
+}

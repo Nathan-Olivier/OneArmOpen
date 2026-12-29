@@ -1,0 +1,75 @@
+glove150_jit30 host: GLOVE — 17 DAMAGE 
+glove150_jit30 host: GLOVE — 17 DAMAGE 
+glove150_jit30 host: GLOVE — 6 DAMAGE 
+glove150_jit30 host: GLOVE — 6 DAMAGE 
+glove150_jit30 host: round 1 winner 0 causes None/Health hp 37/0 attacks 5/2 score 1-0
+glove150_jit30 host: GLOVE — 4 DAMAGE 
+glove150_jit30 host: GLOVE — 4 DAMAGE 
+glove150_jit30 host: round 2 winner 1 causes Health/None hp 0/45 attacks 1/5 score 1-1
+glove150_jit30 host: GLOVE — 8 DAMAGE 
+glove150_jit30 host: GLOVE — 8 DAMAGE 
+glove150_jit30 host: round 3 winner 0 causes None/Health hp 45/0 attacks 3/2 score 2-1
+glove150_jit30 host: round 4 winner 1 causes Health/None hp 0/15 attacks 4/5 score 2-2
+glove150_jit30 host: BRAWL frames 1552 punches 14 in range 13 missed 2 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+glove150_jit30 guest: GLOVE — 17 DAMAGE 
+glove150_jit30 guest: GLOVE — 6 DAMAGE 
+glove150_jit30 guest: round 1 winner 0 causes None/Health hp 37/0 attacks 5/2 score 1-0
+glove150_jit30 guest: GLOVE — 4 DAMAGE 
+glove150_jit30 guest: round 2 winner 1 causes Health/None hp 0/45 attacks 1/5 score 1-1
+glove150_jit30 guest: GLOVE — 8 DAMAGE 
+glove150_jit30 guest: round 3 winner 0 causes None/Health hp 45/0 attacks 3/2 score 2-1
+glove150_jit30 guest: round 4 winner 1 causes Health/None hp 0/15 attacks 4/5 score 2-2
+glove150_jit30 guest: GLOVE punches on host 16 never drawn 0 starts drawn 16 for 16 different clicks
+glove150_jit30 guest: BRAWL frames 1552 punches 16 in range 14 missed 4 jumps 0 predicted 70% correction cm median 1.849 p95 14.569 max 105.814 ping 193.576 jitter 39.097
+glove150_jit30 hits on host screen: 21 hits, missing 0, wrong text 0, twice 0, before the host 0, invented 0, shown after ms median 1 longest 2
+glove150_jit30 hits on guest screen: 21 hits, missing 0, wrong text 0, twice 0, before the host 0, invented 0, shown after ms median 104 longest 113
+glove150_jit30 numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.005
+glove100 host: round 1 winner 0 causes None/Health hp 31/0 attacks 5/3 score 1-0
+glove100 host: round 2 winner 0 causes None/Health hp 37/0 attacks 6/1 score 2-0
+glove100 host: GLOVE — 8 DAMAGE 
+glove100 host: GLOVE — 8 DAMAGE 
+glove100 host: round 3 winner 0 causes None/Health hp 6/0 attacks 4/3 score 3-0
+glove100 host: GLOVE — 4 DAMAGE 
+glove100 host: GLOVE — 4 DAMAGE 
+glove100 host: round 4 winner 1 causes Health/None hp 0/30 attacks 2/6 score 3-1
+glove100 host: BRAWL frames 1699 punches 17 in range 16 missed 1 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+glove100 guest: round 1 winner 0 causes None/Health hp 31/0 attacks 5/3 score 1-0
+glove100 guest: round 2 winner 0 causes None/Health hp 37/0 attacks 6/1 score 2-0
+glove100 guest: GLOVE — 8 DAMAGE 
+glove100 guest: round 3 winner 0 causes None/Health hp 6/0 attacks 4/3 score 3-0
+glove100 guest: GLOVE — 4 DAMAGE 
+glove100 guest: round 4 winner 1 causes Health/None hp 0/30 attacks 2/6 score 3-1
+glove100 guest: GLOVE punches on host 13 never drawn 0 starts drawn 14 for 14 different clicks
+glove100 guest: BRAWL frames 1699 punches 14 in range 13 missed 4 jumps 0 predicted 62% correction cm median 1.239 p95 10.244 max 47.747 ping 116.945 jitter 13.633
+glove100 hits on host screen: 23 hits, missing 0, wrong text 0, twice 0, before the host 0, invented 0, shown after ms median 1 longest 2
+glove100 hits on guest screen: 23 hits, missing 0, wrong text 0, twice 0, before the host 0, invented 0, shown after ms median 58 longest 68
+glove300 host: GLOVE — 18 DAMAGE 
+glove300 host: GLOVE — 18 DAMAGE 
+glove300 host: GLOVE — 6 DAMAGE 
+glove300 host: GLOVE — 6 DAMAGE 
+glove300 host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+glove300 host: GLOVE — 8 DAMAGE 
+glove300 host: GLOVE — 8 DAMAGE 
+glove300 host: round 2 winner 0 causes None/Health hp 26/0 attacks 6/2 score 2-0
+glove300 host: GLOVE — 2 DAMAGE 
+glove300 host: GLOVE — 2 DAMAGE 
+glove300 host: round 3 winner 0 causes None/Health hp 45/0 attacks 5/0 score 3-0
+glove300 host: GLOVE — 8 DAMAGE 
+glove300 host: GLOVE — 8 DAMAGE 
+glove300 host: round 4 winner 0 causes None/Health hp 29/0 attacks 8/2 score 4-0
+glove300 host: BRAWL frames 1692 punches 23 in range 21 missed 6 jumps 0 predicted 0% correction cm median 0 p95 0 max 0 ping 0 jitter 0
+glove300 guest: GLOVE — 18 DAMAGE 
+glove300 guest: GLOVE — 6 DAMAGE 
+glove300 guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+glove300 guest: GLOVE — 8 DAMAGE 
+glove300 guest: round 2 winner 0 causes None/Health hp 26/0 attacks 6/2 score 2-0
+glove300 guest: GLOVE — 2 DAMAGE 
+glove300 guest: round 3 winner 0 causes None/Health hp 45/0 attacks 5/0 score 3-0
+glove300 guest: GLOVE — 8 DAMAGE 
+glove300 guest: round 4 winner 0 causes None/Health hp 29/0 attacks 8/2 score 4-0
+glove300 guest: GLOVE punches on host 4 never drawn 0 starts drawn 6 for 6 different clicks
+glove300 guest: BRAWL frames 1690 punches 8 in range 4 missed 1 jumps 0 predicted 34% correction cm median 2.957 p95 35.522 max 97.436 ping 324.685 jitter 18.643
+glove100 numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.004
+glove300 hits on host screen: 18 hits, missing 0, wrong text 0, twice 0, before the host 0, invented 0, shown after ms median 1 longest 2
+glove300 hits on guest screen: 18 hits, missing 0, wrong text 0, twice 0, before the host 0, invented 0, shown after ms median 165 longest 168
+glove300 numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000

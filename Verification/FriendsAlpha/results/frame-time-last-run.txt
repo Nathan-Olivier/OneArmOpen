@@ -1,0 +1,2 @@
+Practice fight, test build v0.12.0, 1280x720, last of two runs. The other run is in DEVELOPMENT_LOG.md.
+PERF 1 1280x720 Metal frames 14228 mean 0.562ms p99 1.498ms max 18.601ms main 0.444 render 0.357 gpu 0.461 alloc/frame 1769.547B gcs 19 draws 114.443 setpass 83.809 tris 12051.123

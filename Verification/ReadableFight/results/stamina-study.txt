@@ -1,0 +1,12 @@
+"A  today 140, 23/s
+   mash into thin air:  Jab 12 in 5,0s then 60/min;  Punch 6 in 4,9s then 30/min;  Hook 5 in 4,0s then 30/min;  Overhand 4 in 4,2s then 24/min;  Charged 3 in 4,9s then 0/min;
+   empty to full 6,1 s
+   duels of 25 s:  mix 90:30 heavy (punches 14/8, tired 1/7%)  mix 104:16 jab (punches 15/14, tired 2/0%)  mix 63:57 hook (punches 14/11, tired 2/15%)  mix 65:55 wait (punches 13/11, tired 1/0%)
+G  160, 28/s, 35% back, jab 9, heavies up
+   mash into thin air:  Jab 17 in 7,1s then 72/min;  Punch 8 in 6,6s then 36/min;  Hook 5 in 4,0s then 36/min;  Overhand 4 in 4,2s then 24/min;  Charged 3 in 4,9s then 0/min;
+   empty to full 5,7 s
+   duels of 25 s:  mix 93:27 heavy (punches 15/8, tired 0/3%)  mix 116:4 jab (punches 16/13, tired 1/0%)  mix 61:58 hook (punches 14/12, tired 1/10%)  mix 79:40 wait (punches 14/13, tired 0/0%)
+H  160, 28/s, 25% back, jab 9, heavies up
+   mash into thin air:  Jab 17 in 7,1s then 72/min;  Punch 8 in 6,6s then 36/min;  Hook 5 in 4,0s then 36/min;  Overhand 4 in 4,2s then 24/min;  Charged 3 in 4,9s then 0/min;
+   empty to full 5,7 s
+   duels of 25 s:  mix 90:28 heavy (punches 15/8, tired 0/4%)  mix 120:0 jab (punches 16/13, tired 1/0%)  mix 70:50 hook (punches 14/11, tired 0/11%)  mix 72:48 wait (punches 14/12, tired 1/0%)"

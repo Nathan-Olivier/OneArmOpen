@@ -1,0 +1,2 @@
+condition           | own move p95 |own uneven |rival uneven |rival behind | punch ok p95 | n |  kB/s  pkt  max
+real_relay          |    50 ms   52|      0.0% |        0.0% |      156 ms |   301 ms  317| 24|   0.0    0    0   host's own move 50 ms, uneven 0.0%, own offset -140 ms err 2.3cm rival err 0.6cm

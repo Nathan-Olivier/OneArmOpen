@@ -1,0 +1,110 @@
+=== brawl
+rtt50_jit20: AGREE on        3 events; numbers AGREE on 18, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.004; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 24.291 max 25.579 rival p99.9 14.27 max 14.88 BRAWL frames 1934 punches 16 in range 16 missed 7 jumps 0 predicted 61% correction cm median 2.85 p95 20.781 max 92.455 ping 87.126 jitter 26.081  | host STEPS cm per frame own p99.9 14.532 max 14.769 rival p99.9 14.896 max 15.367 in range 12 missed 7 
+rtt150_jit40: AGREE on        4 events; numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.003; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 23.527 max 24.986 rival p99.9 15.233 max 16.126 BRAWL frames 1842 punches 13 in range 12 missed 10 jumps 0 predicted 59% correction cm median 5.906 p95 61.757 max 261.16 ping 201.319 jitter 27.211  | host STEPS cm per frame own p99.9 14.58 max 14.879 rival p99.9 15.982 max 16.57 in range 27 missed 11 
+rtt100_jit30: AGREE on        4 events; numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.002; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 23.926 max 27.324 rival p99.9 14.82 max 15.974 BRAWL frames 1853 punches 19 in range 17 missed 10 jumps 1 predicted 62% correction cm median 3.273 p95 38.935 max 232.19 ping 147.58 jitter 29.647  | host STEPS cm per frame own p99.9 14.173 max 14.512 rival p99.9 14.478 max 14.762 in range 12 missed 5 
+rtt100: AGREE on        4 events; numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 28.794 max 32.768 rival p99.9 14.697 max 15.213 BRAWL frames 1835 punches 8 in range 6 missed 0 jumps 4 predicted 62% correction cm median 3.105 p95 37.374 max 192.058 ping 117.64 jitter 15.337  | host STEPS cm per frame own p99.9 15.612 max 15.867 rival p99.9 14.868 max 15.563 in range 15 missed 3 
+rtt150: AGREE on        3 events; numbers AGREE on 18, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 23.343 max 25.862 rival p99.9 14.893 max 15.52 BRAWL frames 1945 punches 11 in range 8 missed 4 jumps 0 predicted 49% correction cm median 4.636 p95 71.168 max 259.292 ping 168.787 jitter 13.977  | host STEPS cm per frame own p99.9 14.528 max 15.392 rival p99.9 14.492 max 15.625 in range 8 missed 1 
+rtt50: AGREE on        3 events; numbers AGREE on 18, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.005; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 26.007 max 27.438 rival p99.9 14.839 max 14.966 BRAWL frames 1932 punches 17 in range 14 missed 3 jumps 1 predicted 58% correction cm median 0.973 p95 13.229 max 100.205 ping 68.358 jitter 14.217  | host STEPS cm per frame own p99.9 14.449 max 15.495 rival p99.9 15.414 max 16.137 in range 11 missed 3 
+rtt300_jit30: AGREE on        4 events; numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 29.857 max 32.534 rival p99.9 15.528 max 16.416 BRAWL frames 1860 punches 11 in range 6 missed 4 jumps 5 predicted 56% correction cm median 11.265 p95 103.288 max 231.002 ping 345.381 jitter 29.736  | host STEPS cm per frame own p99.9 14.785 max 15.973 rival p99.9 15.508 max 16.043 in range 17 missed 4 
+rtt0: AGREE on        4 events; numbers AGREE on 24, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 18.839 max 21.404 rival p99.9 14.53 max 15.698 BRAWL frames 1829 punches 14 in range 12 missed 3 jumps 0 predicted 53% correction cm median 0.281 p95 3.962 max 20.793 ping 16.778 jitter 15.592  | host STEPS cm per frame own p99.9 14.344 max 15.029 rival p99.9 19.045 max 19.278 in range 14 missed 1 
+rtt100_jit30_loss5: AGREE on        4 events; numbers AGREE on 24, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.002; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 19.942 max 21.518 rival p99.9 14.859 max 15.161 BRAWL frames 1903 punches 11 in range 9 missed 7 jumps 0 predicted 54% correction cm median 3.638 p95 33.694 max 89.253 ping 143.885 jitter 32.894  | host STEPS cm per frame own p99.9 14.701 max 15.276 rival p99.9 14.383 max 14.663 in range 20 missed 7 
+rtt300: AGREE on        3 events; numbers AGREE on 18, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000; done host 0 guest 0; failed checks 0; errors 0 STEPS cm per frame own p99.9 28.603 max 31.822 rival p99.9 14.724 max 14.872 BRAWL frames 1968 punches 16 in range 12 missed 10 jumps 5 predicted 62% correction cm median 9.513 p95 101.96 max 290.058 ping 321.472 jitter 17.162  | host STEPS cm per frame own p99.9 14.262 max 18.91 rival p99.9 14.177 max 18.963 in range 14 missed 4 
+=== s0
+ping 0: rounds won by host 21, by guest 16, nobody 0
+host clicks 139 in range 124 missed 36
+guest clicks 158 in range 145 missed 52
+=== s150
+ping 150: rounds won by host 20, by guest 7, nobody 0
+host clicks 163 in range 146 missed 58
+guest clicks 147 in range 114 missed 64
+=== s300
+ping 300: rounds won by host 25, by guest 4, nobody 0
+host clicks 173 in range 155 missed 60
+guest clicks 170 in range 117 missed 74
+=== rules
+rtt0: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt150: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt300: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt100: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt50: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt100_jit30_loss5: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.018; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt100_jit30: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt50_jit20: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt150_jit40: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt300_jit30: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.000 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+=== cases
+practice: CASE practice guard stuck False; still looking ahead False; own speed wrong by 0 m/s
+stall: CASE stall extra rival delay up to 2.907 ms; above 100 ms for 0 s; largest later rival step 10.4 cm (normally 10.219 cm)
+hitch: CASE hitch extra rival delay up to 4.924 ms; above 100 ms for 0 s; largest later rival step 10.352 cm (normally 10.341 cm)
+lands300: CASE lands Jab worst correction 0.469 cm; largest frame step 0.097 cm; top speed 0.058 m/s; ping 320.816
+lands300: CASE lands Hook worst correction 0.979 cm; largest frame step 0.199 cm; top speed 0.119 m/s; ping 320.386
+lands300: CASE lands Uppercut worst correction 0.783 cm; largest frame step 0.162 cm; top speed 0.097 m/s; ping 321.266
+lands300: CASE lands Punch worst correction 18.228 cm; largest frame step 3.44 cm; top speed 2 m/s; ping 320.251
+lands300: CASE lands Overhand worst correction 83.297 cm; largest frame step 96.974 cm; top speed 58.184 m/s; ping 319.656
+lands300: CASE lands Charged worst correction 23.631 cm; largest frame step 4.31 cm; top speed 2.551 m/s; ping 320.695
+miss300: CASE miss Jab worst correction 0.425 cm; largest frame step 1.315 cm; top speed 0.789 m/s; ping 320.399
+miss300: CASE miss Hook worst correction 1.444 cm; largest frame step 2.959 cm; top speed 1.775 m/s; ping 319.082
+miss300: CASE miss Uppercut worst correction 1.123 cm; largest frame step 2.556 cm; top speed 1.534 m/s; ping 324.863
+miss300: CASE miss Punch worst correction 1.476 cm; largest frame step 3.333 cm; top speed 2 m/s; ping 320.821
+miss300: CASE miss Overhand worst correction 5.808 cm; largest frame step 6.887 cm; top speed 3.96 m/s; ping 319.945
+miss300: CASE miss Charged worst correction 5.321 cm; largest frame step 6.997 cm; top speed 4.198 m/s; ping 321.364
+miss200: CASE miss Jab worst correction 0.425 cm; largest frame step 1.333 cm; top speed 0.8 m/s; ping 219.642
+miss200: CASE miss Hook worst correction 5.516 cm; largest frame step 3.607 cm; top speed 2.102 m/s; ping 218.688
+miss200: CASE miss Uppercut worst correction 2.571 cm; largest frame step 2.846 cm; top speed 1.708 m/s; ping 220.412
+miss200: CASE miss Punch worst correction 5.58 cm; largest frame step 3.528 cm; top speed 2.117 m/s; ping 216.932
+miss200: CASE miss Overhand worst correction 1.168 cm; largest frame step 6.054 cm; top speed 3.583 m/s; ping 221.412
+miss200: CASE miss Charged worst correction 6.491 cm; largest frame step 8.004 cm; top speed 4.585 m/s; ping 218.18
+miss300_jit30: CASE miss Jab worst correction 0.425 cm; largest frame step 1.256 cm; top speed 0.752 m/s; ping 345.328
+miss300_jit30: CASE miss Hook worst correction 0.866 cm; largest frame step 3.069 cm; top speed 1.73 m/s; ping 348.763
+miss300_jit30: CASE miss Uppercut worst correction 0.558 cm; largest frame step 2.642 cm; top speed 1.585 m/s; ping 345.208
+miss300_jit30: CASE miss Punch worst correction 1.187 cm; largest frame step 3.387 cm; top speed 2 m/s; ping 348.421
+miss300_jit30: CASE miss Overhand worst correction 5.223 cm; largest frame step 6.049 cm; top speed 3.624 m/s; ping 345.84
+miss300_jit30: CASE miss Charged worst correction 4.737 cm; largest frame step 7.425 cm; top speed 4.179 m/s; ping 341.576
+aim_loss30: CASE aim 26 clicks; 26 strikes; 0 left in the wrong direction; worst 0 degrees
+rim200: CASE rim teetered 9 times; worst pull back outward 0 cm; ping 218.695
+rim300: CASE rim teetered 9 times; worst pull back outward 0 cm; ping 317.341
+=== throw
+throw0: CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 19.382
+throwrope150: CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 167.658
+throw300_jit30: CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 344.365
+throwrope300: CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 319.525
+combo300: CASE combo punches drawn 49; changed into another punch while drawn 0; host threw 4; ping 319.8
+combo0: CASE combo punches drawn 40; changed into another punch while drawn 0; host threw 4; ping 16.865
+combo150: CASE combo punches drawn 44; changed into another punch while drawn 0; host threw 4; ping 167.255
+throwrope0: CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 16.815
+throw150: CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 167.336
+throw300: CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 318.455
+=== near
+near0: -10cm/1.00 Clean 0 | -2cm/1.00 Clean 0 | +1cm/1.00 Miss 0 | +6cm/1.00 Miss 0 | +11cm/1.00 Miss 0 | +16cm/1.00 Miss 0 | +21cm/1.00 Miss 0 | +26cm/1.00 Miss 0 | +32cm/1.00 Miss 0 | +40cm/1.00 Miss 0
+near1: -8cm/1.00 Clean 1 | -0cm/1.00 Clean 1 | -1cm/1.00 Miss 1 | +4cm/1.00 Miss 3 | +9cm/1.00 Miss 3 | +14cm/1.00 Miss 1 | +19cm/1.00 Miss 3 | +24cm/1.00 Miss 1 | +30cm/1.00 Miss 1 | +38cm/1.00 Miss 1
+near2: -9cm/1.00 Clean 1 | -1cm/1.00 Clean 1 | -0cm/1.00 Miss 6 | +5cm/1.00 Miss 1 | +10cm/1.00 Miss 2 | +15cm/1.00 Miss 1 | +20cm/1.00 Miss 1 | +25cm/1.00 Miss 1 | +31cm/1.00 Miss 1 | +39cm/1.00 Miss 2
+near3: -8cm/1.00 Clean 1 | -0cm/1.00 Clean 1 | -1cm/1.00 Miss 1 | +4cm/1.00 Miss 1 | +9cm/1.00 Miss 1 | +14cm/1.00 Miss 1 | +19cm/1.00 Miss 1 | +24cm/1.00 Miss 1 | +30cm/1.00 Miss 1 | +38cm/1.00 Miss 1
+near4: -7cm/1.00 Clean 1 | +1cm/1.00 Clean 1 | -4cm/1.00 Miss 6 | +1cm/1.00 Miss 6 | +6cm/1.00 Miss 6 | +11cm/1.00 Miss 1 | +16cm/1.00 Miss 6 | +21cm/1.00 Miss 6 | +27cm/1.00 Miss 6 | +35cm/1.00 Miss 6
+near5: -4cm/1.00 Clean 3 | +4cm/1.00 Clean 3 | -5cm/1.00 Miss 5 | -0cm/1.00 Miss 5 | +5cm/1.00 Miss 5 | +10cm/1.00 Miss 5 | +15cm/1.00 Miss 5 | +20cm/1.00 Miss 5 | +26cm/1.00 Miss 5 | +34cm/1.00 Miss 5
+nearA: -28cm/0.82 Miss 15 | -28cm/0.80 Miss 15 | -28cm/0.77 Miss 13 | -28cm/0.74 Miss 6 | -28cm/0.71 Miss 1 | -27cm/0.68 Miss 1 | -27cm/0.65 Miss 1 | -27cm/0.62 Miss 1 | -27cm/0.58 Miss 1 | -27cm/0.55 Miss 1
+nearP: -21cm/1.00 Clean 1 | -21cm/1.00 Clean 1 | -21cm/1.00 Clean 1 | -21cm/1.00 Clean 1 | -21cm/1.00 Clean 1 | -29cm/1.00 Miss 15 | -29cm/1.00 Miss 1 | -29cm/1.00 Miss 1 | -29cm/1.00 Miss 1 | -29cm/1.00 Miss 1
+missed: 63 punches, correction median 1 cm, worst 15 cm (nearP, -29 cm from reach), largest frame step 7 cm; over 30 cm: 0
+landed or blocked: 17 punches, correction median 1 cm, worst 3 cm (near5, +4 cm from reach), largest frame step 1 cm; over 30 cm: 0
+=== ipair
+quits_late | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host lobby after the guest left: Friend disconnected. Waiting on UDP 9160...
+    guest guest leaves
+quits | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host lobby after the guest left: Friend disconnected. Waiting on UDP 9150...
+    guest guest leaves
+plain | starts host 4 guest 4 | guest after host, ms [-11, -6, -13, -24] | errors 0
+ping150 | starts host 4 guest 4 | guest after host, ms [11, -23, -17, -22] | errors 0
+slow3 | starts host 4 guest 4 | guest after host, ms [0, -2, -21, -28] | errors 0
+    guest freeze 3
+slow14 | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host cancelled, back in the lobby, guest still connected True
+    guest freeze 14
+ping300 | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host lobby after the guest left: Waiting for a friend on UDP 9120...
+=== rejoin
+rejoin0 guest: visit 0 jab True moved True ahead True pending 0 ping 16.767
+rejoin0 guest: visit 1 jab True moved True ahead True pending 0 ping 16.724
+rejoin0 guest: visit 2 jab True moved True ahead True pending 0 ping 23.278
+rejoin guest: visit 0 jab True moved True ahead True pending 0 ping 148.762
+rejoin guest: visit 1 jab True moved True ahead True pending 0 ping 143.269
+rejoin guest: visit 2 jab True moved True ahead True pending 0 ping 139.023

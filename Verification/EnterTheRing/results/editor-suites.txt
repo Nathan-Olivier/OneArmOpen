@@ -1,0 +1,11 @@
+RubberBonesChecks: 24 pass  RubberBonesChecks: 24 pass 
+DuelChecks: 46 pass  DuelChecks: 46 pass 
+ImpactChecks: 52 pass  ImpactChecks: 52 pass 
+HeavyHandsChecks: 110 pass  HeavyHandsChecks: 110 pass 
+DownButNotOutChecks: 56 pass  DownButNotOutChecks: 56 pass 
+ImpactCombinations: 5 pass  ImpactCombinations: 5 pass 
+SmoothConnectionChecks: 70 pass  SmoothConnectionChecks: 70 pass 
+ReadableFightChecks: 56 pass  ReadableFightChecks: 56 pass 
+IdentityChecks: 40 pass  IdentityChecks: 40 pass 
+EnterTheRingChecks: 43 pass  EnterTheRingChecks: 43 pass 
+RulesFingerprint: SAME RULES f9e479034340b44c

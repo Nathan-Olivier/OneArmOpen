@@ -1,0 +1,7 @@
+Online invite through Unity Relay, two copies on one Mac, v0.12.0 test build. Both screens saw the same lines:
+round 1 winner 0 causes None/Health hp 30/0 attacks 7/3 score 1-0
+round 1 deal 1,10,18 / 3,18,12 picks True/True
+round 2 cards 2 / 262144 health 150/150
+round 2 winner 0 causes None/Health hp 18/0 attacks 2/5 score 2-0
+round 2 deal 1,10,18 / 12,9,2 picks False/True
+round 3 cards 2 / 262656 health 150/150

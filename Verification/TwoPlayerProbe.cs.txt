@@ -1,0 +1,108 @@
+// TEMPORARY two-player test driver. Never ship. -probeHost PORT on one copy, -probeJoin PORT on the other.
+using System;
+using System.Collections;
+using UnityEngine;
+namespace OneArmOpen
+{
+    public sealed partial class RingGame
+    {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Probe()
+        {
+            var args=Environment.GetCommandLineArgs();
+            int h=Array.IndexOf(args,"-probeHost"), j=Array.IndexOf(args,"-probeJoin");
+            if(h<0&&j<0) return;
+            var p=new GameObject("probe").AddComponent<NetProbe>();
+            p.host=h>=0; p.port=args[Math.Max(h,j)+1];
+        }
+        sealed class NetProbe : MonoBehaviour
+        {
+            internal bool host; internal string port; RingGame g; int lastRound=-1,falls; RingMatch.Stage last; readonly Footing[] seen=new Footing[2];
+            float press; int matches; readonly int[] grips=new int[2]; float throwEnd,peak; int throws;
+            static string N(float v)=>v.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture);
+            void Say(string s)=>Debug.Log("PROBE "+s);
+            IEnumerator Start()
+            {
+                while((g=FindAnyObjectByType<RingGame>())==null) yield return null;
+                g.upgrades=false; g.portText=port; QualitySettings.vSyncCount=0; Application.targetFrameRate=60;
+                if(!host) yield return new WaitForSecondsRealtime(3);
+                Say("session "+g.StartSession(host)+" state bytes "+StateBytes);
+                if(host) StartCoroutine(Script());
+                yield return new WaitForSecondsRealtime(150);
+                Say("TIMEOUT"); Application.Quit(1);
+            }
+            // Both players log only what their own screen shows.
+            void LateUpdate()
+            {
+                if(g==null) return;
+                if(g.round!=lastRound){lastRound=g.round;falls=0;}
+                for(int i=0;i<2;i++) if(g.view[i].State!=seen[i])
+                {
+                    seen[i]=g.view[i].State;
+                    if(seen[i]!=Footing.Staggered && seen[i]!=Footing.Standing) Say("SEE r"+g.round+" p"+i+" "+seen[i]+(seen[i]==Footing.Downed?" need "+g.view[i].Need:""));
+                    if(i==1 && seen[i]==Footing.Downed) falls++;
+                }
+                for(int i=0;i<2;i++) if(g.view[i].Grip!=grips[i])
+                {
+                    if(i==0 && grips[0]==1 && g.view[0].Grip==0 && g.phase==RingMatch.Stage.Fighting){throwEnd=Time.unscaledTime+.3f;peak=0;throws++;}
+                    grips[i]=g.view[i].Grip; Say("SEE r"+g.round+" p"+i+" grip "+grips[i]);
+                }
+                if(throwEnd>0)
+                {
+                    var v=g.view[1].Velocity;v.y=0;peak=Mathf.Max(peak,v.magnitude);
+                    if(Time.unscaledTime>throwEnd){throwEnd=0;Say("NUM letgo"+throws+" speed "+N(peak));}
+                }
+                if(g.phase!=last)
+                {
+                    last=g.phase;
+                    if(last==RingMatch.Stage.RoundOver||last==RingMatch.Stage.MatchOver)
+                        Say("SEE r"+g.round+" "+last+" winner "+g.winner+" causes "+g.view[0].Cause+","+g.view[1].Cause+" score "+g.score[0]+"-"+g.score[1]);
+                    if(last==RingMatch.Stage.RoundOver||last==RingMatch.Stage.MatchOver)
+                        for(int i=0;i<2;i++){var v=g.view[i];Say("NUM m"+matches+"r"+g.round+"p"+i+" pos "+N(v.Position.x)+" "+N(v.Position.y)+" "+N(v.Position.z)+" hp "+v.HP+" stamina "+N(v.Energy));}
+                    if(last==RingMatch.Stage.MatchOver) g.SendAction(RingMatch.Move.Rematch);
+                    if(last==RingMatch.Stage.Ready && g.score[0]==0 && g.score[1]==0 && matches++==1)
+                    { Say("SEE rematch"); if(!host) StartCoroutine(Quit(1.5f)); }
+                }
+                g.localRecover=false;
+                if(host || g.view[1].State!=Footing.Downed) return;
+                bool mash=g.round==1&&falls==1||g.round==3, hold=g.round==1&&falls==2;
+                g.localRecover=hold;
+                press-=Time.unscaledDeltaTime;
+                if(mash && press<=0){press=.17f;g.SendAction(RingMatch.Move.Recover);}
+            }
+            IEnumerator Quit(float t){yield return new WaitForSecondsRealtime(t);Say("DONE");g.network.Shutdown();yield return new WaitForSecondsRealtime(.5f);Application.Quit(0);}
+            IEnumerator Fight(int r){while(!(g.match.Phase==RingMatch.Stage.Fighting&&g.match.Round==r))yield return null;yield return new WaitForSeconds(.3f);}
+            IEnumerator Script()
+            {
+                while(g.guest==NoClient) yield return null;
+                g.match.TargetWins=5;
+                var a=g.match.Players[0]; var b=g.match.Players[1];
+                WaitUntil Up()=>new WaitUntil(()=>b.State==Footing.Standing);
+                yield return Fight(1);
+                b.Unbalance(Vector3.right,6.6f); yield return Up(); Say("CHECK guest got up by tapping");
+                b.Unbalance(Vector3.right,6.6f); yield return Up(); Say("CHECK guest got up by holding");
+                b.Unbalance(Vector3.right,6.6f);
+                yield return Fight(2); a.Unbalance(Vector3.left,6.6f);
+                yield return Fight(3);
+                a.Position=Vector3.left*.69f;b.Position=Vector3.right*.69f;b.Unbalance(Vector3.right,6.6f);
+                yield return new WaitForSeconds(.4f);
+                a.Position=b.Position+Vector3.left*1.3f; g.match.Queue(0,RingMatch.Move.Grip);
+                yield return new WaitForSeconds(.1f); Say("CHECK held while down "+(a.Grip==1&&b.State==Footing.Downed));
+                yield return new WaitUntil(()=>b.State!=Footing.Downed); yield return new WaitForFixedUpdate(); Say("CHECK rising broke hold "+(a.Grip==0));
+                yield return Up();
+                b.Unbalance(Vector3.right,6.6f); yield return new WaitForSeconds(.4f); a.Hold=0;
+                a.Position=b.Position+Vector3.left*1.2f; g.match.Queue(0,RingMatch.Move.Grip); yield return new WaitForSeconds(.08f);
+                bool held=a.Grip==1; a.TurnRate=400; a.LastFacing=Quaternion.Euler(0,-8,0)*a.Facing; g.match.Queue(0,RingMatch.Move.Release);
+                yield return new WaitForFixedUpdate(); yield return new WaitForFixedUpdate();
+                Say("CHECK threw downed guest "+(held&&b.Velocity.magnitude>1.5f)); yield return Up();
+                a.Position=Vector3.left*.69f;b.Position=Vector3.right*.69f;a.Velocity=b.Velocity=Vector3.zero;b.HP=5;a.Pitch=0; g.match.Queue(0,RingMatch.Move.Punch);
+                yield return Fight(4); b.Position=new Vector3(5.9f,0,0);b.Unbalance(Vector3.right,6.6f);b.Velocity=Vector3.right*7;
+                yield return Fight(5); a.Unbalance(Vector3.left,6.6f);b.Unbalance(Vector3.right,6.6f);
+                for(int r=6;r<=7;r++){yield return Fight(r);b.Position=new Vector3(6.9f,-.3f,0);}
+                while(g.guest!=NoClient) yield return null;
+                yield return new WaitForSecondsRealtime(.5f);
+                Say("CHECK lobby after disconnect "+(g.phase==RingMatch.Stage.Waiting)); Say("DONE"); Application.Quit(0);
+            }
+        }
+    }
+}

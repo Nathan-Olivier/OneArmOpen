@@ -1,0 +1,3 @@
+Frame time, 1280x720, practice fight, one Apple silicon Mac, development builds, three alternating runs each
+PERF 1 1280x720 Metal frames 11018 mean 0.726ms p99 2.994ms max 16.591ms main 0.554 render 0.457 gpu 0.599 alloc/frame 1645.911B gcs 14 draws 132.914 setpass 83.838 tris 15094.883
+PERF 1 1280x720 Metal frames 10000 mean 0.8ms p99 3.212ms max 8.702ms main 0.652 render 0.528 gpu 0.619 alloc/frame 1742.798B gcs 12 draws 113.761 setpass 86.056 tris 11740.791

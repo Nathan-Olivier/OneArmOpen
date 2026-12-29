@@ -1,0 +1,13 @@
+same = host has the delays of a guest (-lagHostDelay), full = 150 health at the start (-lagHealth 150), number after _ = first seed
+full0_1: ping 0: rounds won by host 6, by guest 5, nobody 0 host clicks 192 in range 182 missed 19 guest clicks 212 in range 199 missed 21 
+full0_6: ping 0: rounds won by host 6, by guest 5, nobody 0 host clicks 215 in range 199 missed 28 guest clicks 185 in range 173 missed 20 
+full300_1: ping 300: rounds won by host 10, by guest 0, nobody 0 host clicks 212 in range 203 missed 38 guest clicks 189 in range 135 missed 68 
+full300_6: ping 300: rounds won by host 10, by guest 0, nobody 0 host clicks 226 in range 214 missed 48 guest clicks 186 in range 137 missed 65 
+fullsame300_1: ping 300: rounds won by host 1, by guest 2, nobody 0 host clicks 223 in range 143 missed 74 guest clicks 230 in range 156 missed 72 
+fullsame300_6: ping 300: rounds won by host 1, by guest 2, nobody 0 host clicks 208 in range 122 missed 71 guest clicks 234 in range 182 missed 94 
+same100_1: ping 100: rounds won by host 19, by guest 16, nobody 0 host clicks 150 in range 137 missed 37 guest clicks 145 in range 125 missed 39 
+same100_6: ping 100: rounds won by host 12, by guest 15, nobody 0 host clicks 140 in range 121 missed 41 guest clicks 148 in range 134 missed 39 
+same150_1: ping 150: rounds won by host 13, by guest 15, nobody 0 host clicks 144 in range 124 missed 44 guest clicks 146 in range 127 missed 45 
+same150_6: ping 150: rounds won by host 15, by guest 12, nobody 0 host clicks 158 in range 138 missed 53 guest clicks 155 in range 133 missed 55 
+same300_1: ping 300: rounds won by host 8, by guest 12, nobody 0 host clicks 191 in range 119 missed 67 guest clicks 194 in range 145 missed 77 
+same300_6: ping 300: rounds won by host 15, by guest 7, nobody 0 host clicks 205 in range 127 missed 59 guest clicks 161 in range 115 missed 65 

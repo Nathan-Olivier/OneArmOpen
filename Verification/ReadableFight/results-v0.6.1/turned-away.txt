@@ -1,0 +1,19 @@
+wrong host: round 1 winner 0 causes None/Health hp 27/0 attacks 6/3 score 1-0
+wrong host: round 2 winner 0 causes None/Health hp 45/0 attacks 6/0 score 2-0
+wrong host: round 3 winner 0 causes None/Health hp 6/0 attacks 4/4 score 3-0
+wrong guest: REFUSED inside False listening False says: Your fight settings differ from the host's. Use the same build on both computers.
+wrong guest: round 1 winner 0 causes None/Health hp 27/0 attacks 6/3 score 1-0
+wrong guest: round 2 winner 0 causes None/Health hp 45/0 attacks 6/0 score 2-0
+wrong guest: round 3 winner 0 causes None/Health hp 6/0 attacks 4/4 score 3-0
+wrongrelay host: relay asia-south1 Friend joined. Start when you're ready.
+wrongrelay host: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+wrongrelay host: round 2 winner 0 causes None/Health hp 18/0 attacks 6/3 score 2-0
+wrongrelay host: round 3 winner 0 causes None/Health hp 45/0 attacks 5/0 score 3-0
+wrongrelay guest: relay  Finding your friend's match…
+wrongrelay guest: REFUSED inside False listening False says: Your fight settings differ from the host's. Use the same build on both computers.
+wrongrelay guest: relay asia-south1 Finding your friend's match…
+wrongrelay guest: round 1 winner 0 causes None/Health hp 45/0 attacks 4/0 score 1-0
+wrongrelay guest: round 2 winner 0 causes None/Health hp 18/0 attacks 6/3 score 2-0
+wrongrelay guest: round 3 winner 0 causes None/Health hp 45/0 attacks 5/0 score 3-0
+final build:
+REFUSED inside False listening False says: Your fight settings differ from the host's. Use the same build on both computers. Host 6346, yours C63B.

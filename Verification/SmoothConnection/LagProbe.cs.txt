@@ -1,0 +1,327 @@
+// TEMPORARY measuring driver. Copy into Assets as LagProbe.cs for a test build only. Never ship.
+// -lagHost PORT | -lagJoin PORT | -lagPerf   plus  -lagOut FILE
+using System;
+using System.Collections;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using Unity.Profiling;
+using UnityEngine;
+namespace OneArmOpen
+{
+    public sealed partial class RingGame
+    {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void LagBoot()
+        {
+            var args=Environment.GetCommandLineArgs();
+            string Arg(string n){int i=Array.IndexOf(args,n);return i<0||i+1>=args.Length?null:args[i+1];}
+            string host=Arg("-lagHost"),join=Arg("-lagJoin"),perf=Arg("-lagPerf"),path=Arg("-lagOut");
+            if(Array.IndexOf(args,"-lagRegions")>=0){Regions(path);return;}
+            if(host==null&&join==null&&perf==null) return;
+            var p=new GameObject("lag").AddComponent<LagRig>();
+            p.host=host!=null;p.port=host??join;p.brawl=Array.IndexOf(args,"-lagBrawl")>=0;p.rejoin=Array.IndexOf(args,"-lagRejoin")>=0;p.swap=Array.IndexOf(args,"-lagSwap")>=0;int.TryParse(Arg("-lagSeed"),out p.seed);p.relay=Arg("-lagRelay");p.kase=Arg("-lagCase");p.path=path;p.perf=perf;
+        }
+        // Real delay from this computer to every online region. Average of three rounds.
+        static async void Regions(string path)
+        {
+            var text=new StringBuilder();
+            try
+            {
+                await SignInForRelay();
+                var ids=new System.Collections.Generic.List<string>();
+                foreach(var r in await Unity.Services.Relay.RelayService.Instance.ListRegionsAsync()) ids.Add(r.Id);
+                for(int round=0;round<3;round++)
+                    foreach(var q in await Unity.Services.Qos.QosService.Instance.GetSortedRelayQosResultsAsync(ids))
+                        text.Append($"{round} {q.Region} {q.AverageLatencyMs} ms loss {F2(q.PacketLossPercent)}\n");
+            }
+            catch(Exception e){text.Append("FAILED "+e.GetType().Name+" "+e.Message);}
+            File.WriteAllText(path,text.ToString());Application.Quit(0);
+            static string F2(double v)=>v.ToString("0.##",CultureInfo.InvariantCulture);
+        }
+        [DefaultExecutionOrder(1000)]
+        sealed partial class LagRig : MonoBehaviour
+        {
+            internal bool host,brawl,rejoin,swap; internal int seed; internal string relay,kase; internal string port,path,perf; RingGame g;
+            readonly StringBuilder log=new StringBuilder(4000000);
+            static double Now=>(DateTime.UtcNow-DateTime.UnixEpoch).TotalMilliseconds;
+            static string F(double v)=>v.ToString("0.###",CultureInfo.InvariantCulture);
+            void Mark(string s)=>log.Append("E,").Append(F(Now)).Append(',').Append(s).Append('\n');
+            Vector2 want; bool drive; int seenAttack;
+            bool Punching=>g.phase==RingMatch.Stage.Fighting && Time.unscaledTime>fightAt+22;
+            float fightAt=float.MaxValue;
+            IEnumerator Start()
+            {
+                while((g=FindAnyObjectByType<RingGame>())==null) yield return null;
+                g.upgrades=Array.IndexOf(Environment.GetCommandLineArgs(),"-lagCards")>=0;
+                if(Array.IndexOf(Environment.GetCommandLineArgs(),"-lagOldStamina")>=0)
+                {   // The stamina rules of v0.5.1, to see what the new ones change between two players.
+                    var c=CombatRules.Now;c.stamina=140;c.recovery=23;c.landedReturn=0;c.jab.cost=11;c.straight.cost=22;c.hook.cost=25;c.uppercut.cost=24;c.overhand.cost=32;c.charged.cost=43;c.running.cost=29;
+                    var k=g.match.Players[0].Rules;k.holdStamina=7;k.dragStamina=12;k.lightThrowStamina=12;k.heavyThrowStamina=38;Mark("OLDSTAMINA");
+                }
+                if(perf!=null){yield return Perf();yield break;}
+                QualitySettings.vSyncCount=0; Application.targetFrameRate=60;
+                g.portText=port;
+                if(!host) yield return new WaitForSecondsRealtime(2);
+                // -lagWrong: first knock with other fight settings, then come back with the right ones.
+                if(!host&&Array.IndexOf(Environment.GetCommandLineArgs(),"-lagWrong")>=0)
+                {
+                    CombatRules.Now.jab.damage+=1;
+                    if(relay!=null) yield return Relay(); else g.StartSession(false);
+                    float until=Time.unscaledTime+14;bool inside=false;
+                    while(Time.unscaledTime<until&&(g.relayBusy||g.network.IsListening)){inside|=g.phase!=RingMatch.Stage.Waiting;yield return null;}
+                    Mark($"REFUSED inside {inside} listening {g.network.IsListening} says: {g.status}");
+                    CombatRules.Now.jab.damage-=1;yield return new WaitForSecondsRealtime(1.5f);
+                }
+                if(relay!=null) yield return Relay();
+                else Mark("session "+g.StartSession(host)+" "+StateBytes);
+                if(rejoin&&!host) yield return Rejoin();
+                if(rejoin&&host){yield return new WaitForSecondsRealtime(35);Finish();yield break;}
+                while(g.phase!=RingMatch.Stage.Fighting) yield return null;
+                if(brawl){yield return Brawl();yield break;}
+                if(kase!=null){yield return Case();yield break;}
+                fightAt=Time.unscaledTime; drive=true;
+                if(host) StartCoroutine(Strafe(1.1f,.55f)); else {StartCoroutine(Strafe(.8f,.5f));StartCoroutine(Jabs());}
+                yield return new WaitForSecondsRealtime(40);
+                Finish();
+            }
+            // Real online service. The host passes its invite code to the other copy through a file.
+            IEnumerator Relay()
+            {
+                if(host)
+                {
+                    g.StartRelay(true);
+                    while(g.inviteCode.Length==0||!g.network.IsListening) yield return null;
+                    File.WriteAllText(relay,g.inviteCode);
+                    while(g.guest==NoClient) yield return null;
+                    yield return new WaitForSecondsRealtime(1); g.StartHostedRound();
+                }
+                else
+                {
+                    while(!File.Exists(relay)) yield return null;
+                    yield return new WaitForSecondsRealtime(.5f);
+                    g.joinCode=File.ReadAllText(relay); g.StartRelay(false);
+                }
+                Mark("relay "+g.relayRegion+" "+g.status);
+            }
+            // Leave in the middle of a round, come back, and make sure everything still answers.
+            IEnumerator Rejoin()
+            {
+                for(int visit=0;visit<3;visit++)
+                {
+                    while(g.phase!=RingMatch.Stage.Fighting) yield return null;
+                    yield return new WaitForSecondsRealtime(1.2f);
+                    float z=g.shown[1].z; int attacks=g.view[1].AttackId;
+                    g.SendAction(RingMatch.Move.Jab); yield return new WaitForSecondsRealtime(.7f);
+                    float end=Time.unscaledTime+.5f; while(Time.unscaledTime<end){yield return new WaitForEndOfFrame();g.localMove=new Vector2(1,0);}
+                    Mark($"visit {visit} jab {g.view[1].AttackId==attacks+1} moved {Mathf.Abs(g.shown[1].z-z)>.5f} ahead {g.foreseeing} pending {g.pending.Count} ping {F(g.pingMs)}");
+                    if(visit==2) break;
+                    g.Leave(); yield return new WaitForSecondsRealtime(1.5f);
+                    Mark("back "+g.StartSession(false));
+                }
+                Finish();
+            }
+            void Finish(){File.WriteAllText(path,log.ToString());g.network.Shutdown();Application.Quit(0);}
+            IEnumerator Strafe(float go,float rest)
+            {
+                float sign=1;
+                while(!Punching)
+                {
+                    want=Vector2.zero; yield return new WaitForSecondsRealtime(rest);
+                    want=new Vector2(sign,0); Mark("move "+sign); yield return new WaitForSecondsRealtime(go);
+                    sign=-sign;
+                }
+                want=Vector2.zero;
+            }
+            IEnumerator Jabs()
+            {
+                while(!Punching) yield return null;
+                yield return new WaitForSecondsRealtime(1.5f);
+                for(int i=0;i<24;i++)
+                {
+                    g.yaw=-90; g.pitch=5; Mark("punch"); g.SendAction(RingMatch.Move.Jab);
+                    yield return new WaitForSecondsRealtime(.62f+.013f*(i%5));
+                }
+            }
+            // -lagHostDelay MS: the host's fighter sees, knows and acts as late as a guest with that ping. Shows whether the delay alone
+            // decides who wins. Its own position is carried forward by its speed, in place of the guest's look-ahead.
+            bool sprint;
+            struct Past { internal float At; internal Vector3 Foe; internal bool Floored,Ready; internal float Swing; internal Footing State; }
+            struct Order { internal float At,Yaw; internal Vector2 Walk; internal RingMatch.Move? Act; internal bool Judged; }
+            // Both sides fight at random. Each logs the end of every round as its own screen shows it.
+            IEnumerator Brawl()
+            {
+                var dice=new System.Random((host!=swap?11:29)+seed*100); float slow=0;int start=45;{var args=Environment.GetCommandLineArgs();int full=Array.IndexOf(args,"-lagHealth");if(full>=0)start=int.Parse(args[full+1]);int at=Array.IndexOf(args,"-lagHostDelay");if(host&&at>=0)slow=float.Parse(args[at+1],CultureInfo.InvariantCulture)*.0005f;}if(slow>0)Mark("HOSTDELAY "+F(slow));
+                bool cards=Array.IndexOf(Environment.GetCommandLineArgs(),"-lagCards")>=0;int dealt=0,worn=0;float pickAt=0;
+                var past=new System.Collections.Generic.List<Past>();var orders=new System.Collections.Generic.Queue<Order>();float aim=0;Vector2 walk=Vector2.zero;
+                // -lagSeconds N: fight longer, for whole matches and a rematch.
+                float seconds=38;{var args=Environment.GetCommandLineArgs();int at=Array.IndexOf(args,"-lagSeconds");if(at>=0)seconds=float.Parse(args[at+1],CultureInfo.InvariantCulture);}int over=0;bool ended=false;
+                float next=0,end=Time.unscaledTime+seconds; int knownId=0,knownRound=0,real=0,unseen=0,drawn=0,swings=0,lastSwing=0; float drawnAt=-9,lastDraw=0; int seen=0,punches=0,jumps=0,frames=0; var last=Vector3.zero; int lastRound=-1;
+                bool aimed=false;int aimedId=0,aimedRound=0,good=0,whiff=0,judged=0; var verdict=new System.Collections.Generic.Dictionary<int,bool>(); var lastFoe=Vector3.zero; var ownSteps=new System.Collections.Generic.List<float>(); var foeSteps=new System.Collections.Generic.List<float>(); var errors=new System.Collections.Generic.List<float>(); float press=0;
+                while(Time.unscaledTime<end)
+                {
+                    yield return new WaitForEndOfFrame(); SeeHits();
+                    var me=g.view[g.LocalIndex]; var foe=g.view[1-g.LocalIndex];
+                    if(g.phase==RingMatch.Stage.RoundOver && seen!=g.round)
+                    {
+                        seen=g.round;
+                        Mark($"round {g.round} winner {g.winner} causes {g.view[0].Cause}/{g.view[1].Cause} hp {g.view[0].HP}/{g.view[1].HP} attacks {g.view[0].AttackId}/{g.view[1].AttackId} score {g.score[0]}-{g.score[1]}");
+                        for(int i=0;i<2;i++){var v=g.view[i];Mark($"NUM r{g.round}p{i} pos {F(v.Position.x)} {F(v.Position.y)} {F(v.Position.z)} hp {v.HP} stamina {F(v.Energy)}");}
+                    }
+                    if(!host){if(me.Click!=0&&me.Click!=judged&&me.ResolvedId==me.AttackId&&me.Outcome!=Result.None){judged=me.Click;if(verdict.TryGetValue(judged,out bool near)&&near){good++;if(me.Outcome==Result.Miss)whiff++;}}}
+                    else if(aimed&&g.round==aimedRound&&me.ResolvedId==aimedId&&me.Outcome!=Result.None){good++;if(me.Outcome==Result.Miss)whiff++;aimed=false;}
+                    if(host&&g.match.Clock>0){foreach(var q in g.match.Players)q.HP=Mathf.Min(q.HP,start);}
+                    // Every punch the host confirms must also have started on this screen. Needs a window, not -nographics.
+                    if(!host && g.puppets[1]!=null && g.puppets[1].Rig!=null)
+                    {
+                        float draw=g.puppets[1].SmoothSwing; if(draw>lastDraw+.15f){drawn++;Mark($"START {drawn} r{g.round} from {F(lastDraw)} to {F(draw)} drawn id {g.puppets[1].LastSwingId} host attack {me.AttackId} last click {g.actionSequence} preview {F(Time.unscaledTime-g.previewStart)} ago pending {g.pending.Count} ahead {g.foreseeing} state {me.State}");drawnAt=Time.unscaledTime;} lastDraw=draw;
+                        int id=g.puppets[1].LastSwingId; if(id!=lastSwing){if(id>lastSwing)swings++;lastSwing=id;}
+                        if(knownRound!=g.round){knownRound=g.round;knownId=0;}
+                        if(me.AttackId>knownId){knownId=me.AttackId;real++;if(Time.unscaledTime-drawnAt>.25f+g.pingMs*.001f+g.jitterMs*.001f){unseen++;Mark($"UNSEEN r{g.round} id {knownId} ahead {g.foreseeing} swing {F(me.Swing)} drawn {F(draw)} state {me.State}");}}
+                    }
+                    if(g.phase==RingMatch.Stage.MatchOver)
+                    {
+                        if(!ended){ended=true;over++;Mark($"round {g.round} MATCH {over} over score {g.score[0]}-{g.score[1]} winner {g.winner}");}
+                        g.SendAction(RingMatch.Move.Rematch);
+                    }
+                    else if(ended){ended=false;Mark($"round {g.round} REMATCH starts score {g.score[0]}-{g.score[1]} cards {g.view[0].Cards}/{g.view[1].Cards}");}
+                    // -lagCards: both sides choose at random. What each screen shows of the deal and of the choices goes into the comparison.
+                    if(cards&&g.phase==RingMatch.Stage.Draft)
+                    {
+                        if(dealt!=g.round){dealt=g.round;pickAt=Time.unscaledTime+.2f+(float)dice.NextDouble();Mark($"round {g.round} deal {string.Join(",",g.view[0].Offers)} / {string.Join(",",g.view[1].Offers)} picks {g.view[0].Choice!=RingMatch.Watching}/{g.view[1].Choice!=RingMatch.Watching}");}
+                        if(Time.unscaledTime>pickAt&&me.Choice==RingMatch.Choosing){pickAt=Time.unscaledTime+1;g.Take(dice.Next(8)==0?KeepRow:dice.Next(3));}
+                    }
+                    if(cards&&g.phase==RingMatch.Stage.Fighting&&worn!=g.round&&g.round>1){worn=g.round;Mark($"round {g.round} cards {g.view[0].Cards} / {g.view[1].Cards} health {g.view[0].MaxHP}/{g.view[1].MaxHP}");}
+                    if(g.phase!=RingMatch.Stage.Fighting){want=walk=Vector2.zero;g.localMove=want;lastRound=-1;past.Clear();orders.Clear();aim=g.yaw;continue;}
+                    float clock=Time.unscaledTime;var ownAt=g.shown[g.LocalIndex];
+                    var known=new Past{At=clock,Foe=g.shown[1-g.LocalIndex],Floored=me.Floored,Ready=me.ReadyHand,Swing=me.Swing,State=me.State};
+                    if(slow>0)
+                    {
+                        past.Add(known);Past Ago(float s){int k=past.Count-1;while(k>0&&past[k].At>clock-s)k--;return past[k];}
+                        // The rival is drawn 14 ms later than the news arrives, as measured for a guest.
+                        var foeThen=Ago(slow+.014f).Foe;known=Ago(slow);known.Foe=foeThen;ownAt+=Vector3.ProjectOnPlane(me.Velocity,Vector3.up)*slow;
+                    }
+                    var to=Vector3.ProjectOnPlane(known.Foe-ownAt,Vector3.up);
+                    aim=Mathf.DeltaAngle(0,Mathf.MoveTowardsAngle(slow>0?aim:g.yaw,Mathf.Atan2(to.x,to.z)*Mathf.Rad2Deg,420*Time.unscaledDeltaTime)); g.pitch=8;
+                    if(slow<=0)g.yaw=aim;
+                    void Send(RingMatch.Move mv,bool counts=false){if(slow>0)orders.Enqueue(new Order{At=clock+slow,Yaw=aim,Walk=walk,Act=mv,Judged=counts});else g.SendAction(mv);}
+                    if(Time.unscaledTime>next)
+                    {
+                        next=Time.unscaledTime+.18f+(float)dice.NextDouble()*.3f;
+                        walk=Vector2.ClampMagnitude(new Vector2((float)dice.NextDouble()*2-1,to.magnitude>1.4f?1:(float)dice.NextDouble()*1.6f-.8f),1);
+                        g.localGuard=false; int roll=dice.Next(12); sprint=to.magnitude>2.2f&&dice.Next(3)>0; if(sprint)walk=Vector2.up;
+                        if(!known.Floored)
+                        {
+                            if(roll<6&&to.magnitude<2&&known.Ready&&known.Swing<=0){var mv=roll<2?RingMatch.Move.Jab:roll<4?RingMatch.Move.Hook:RingMatch.Move.Punch;
+                                aimed=RingMatch.InRadius(ownAt,known.Foe,Quaternion.Euler(0,aim,0)*Vector3.forward,me.Reach+PunchSpec.For(me.Select(mv)).Range);
+                                aimedId=me.AttackId+1;aimedRound=g.round;punches++;Send(mv,aimed);if(slow>0)aimed=false;if(!host)verdict[g.actionSequence&65535]=aimed;}
+                            else if(roll==7) Send(RingMatch.Move.Grip);
+                            else if(roll==8) Send(RingMatch.Move.Release);
+                            else if(roll==9) Send(RingMatch.Move.Dash);
+                        }
+                    }
+                    press-=Time.unscaledDeltaTime;
+                    if(known.State==Footing.Downed&&press<=0){press=.18f;Send(RingMatch.Move.Recover);}
+                    if(slow>0)
+                    {
+                        orders.Enqueue(new Order{At=clock+slow,Yaw=aim,Walk=walk});
+                        while(orders.Count>0&&orders.Peek().At<=clock)
+                        {
+                            var o1=orders.Dequeue();g.yaw=o1.Yaw;want=o1.Walk;
+                            if(o1.Act is RingMatch.Move act){if(o1.Judged){aimed=true;aimedId=me.AttackId+1;aimedRound=g.round;}g.SendAction(act);}
+                        }
+                    }
+                    else want=walk;
+                    g.localMove=want;g.localSprint=sprint;
+                    var p=g.shown[g.LocalIndex]; var o=g.shown[1-g.LocalIndex]; frames++;
+                    if(lastRound==g.round)
+                    {
+                        if((p-last).magnitude>.05f+13*Time.unscaledDeltaTime) jumps++;
+                        ownSteps.Add((p-last).magnitude*100); foeSteps.Add((o-lastFoe).magnitude*100);
+                    }
+                    last=p; lastFoe=o; lastRound=g.round; if(g.foreseeing) errors.Add(g.ownError.magnitude*100);
+                }
+                ownSteps.Sort();foeSteps.Sort(); string T(System.Collections.Generic.List<float> v)=>v.Count==0?"none":"p99.9 "+F(v[(int)((v.Count-1)*.999f)])+" max "+F(v[v.Count-1]);
+                if(!host) Mark($"GLOVE punches on host {real} never drawn {unseen} starts drawn {drawn} for {swings} different clicks");
+                Mark($"STEPS cm per frame own {T(ownSteps)} rival {T(foeSteps)}");
+                errors.Sort(); float E(float q)=>errors.Count==0?0:errors[(int)((errors.Count-1)*q)];
+                Mark($"BRAWL frames {frames} punches {punches} in range {good} missed {whiff} jumps {jumps} predicted {100f*errors.Count/Math.Max(1,frames):0}% correction cm median {F(E(.5f))} p95 {F(E(.95f))} max {F(E(1))} ping {F(g.pingMs)} jitter {F(g.jitterMs)}");
+                Finish();
+            }
+            // Every hit as the host decides it, and every hit message as this screen shows it. compare_hits.py puts them together.
+            readonly int[] toldHit=new int[2]; int[] toldTotal=new int[2]; int toldRound=-1, popSeen; float hurtSeen=-9;
+            void TellHits()
+            {
+                toldRound=g.match.Round; // the counter runs on from round to round
+                for(int i=0;i<2;i++){var q=g.match.Players[i];if(q.HitCount==toldHit[i])continue;toldHit[i]=q.HitCount;int took=q.HitTotal-toldTotal[i]&255;toldTotal[i]=q.HitTotal;if(q.HitCount>0)Mark($"TRUE r{toldRound} p{i} n{q.HitCount} {HitText(q,took)} {HitNote(q)}");}
+            }
+            void SeeHits()
+            {
+                int rival=1-g.LocalIndex;
+                for(;popSeen!=g.nextPop;popSeen=(popSeen+1)%g.pops.Length)if(g.pops[popSeen].Burst)Mark($"SEEN r{g.round} p{rival} n{g.view[rival].HitCount} {g.pops[popSeen].Text} {g.pops[popSeen].Note}");
+                if(g.hurtAt!=hurtSeen){hurtSeen=g.hurtAt;if(hurtSeen>0)Mark($"SEEN r{g.round} p{g.LocalIndex} n{g.view[g.LocalIndex].HitCount} {g.hurtText} {HitNote(g.view[g.LocalIndex])}");}
+            }
+            void FixedUpdate()
+            {
+                if(g!=null&&brawl&&host&&g.match!=null) TellHits();
+                // In a window the idle keyboard would tell the host to stop between two steps of this script.
+                if(g!=null&&brawl&&!host){g.lastSentMove=Vector2.zero;g.lastSentGuard=g.lastSentRecover=g.lastSentSprint=false;}
+                if(g!=null&&host&&kase!=null&&g.phase==RingMatch.Stage.Fighting) CaseHost();
+                if(g==null||!host||!drive||g.phase!=RingMatch.Stage.Fighting) return;
+                if(Punching)
+                {
+                    var a=g.match.Players[0];var b=g.match.Players[1];
+                    a.HP=RingMatch.Health;a.Energy=b.Energy=RingMatch.MaxEnergy;a.Stun=0;Array.Clear(a.Body.Injury,0,RingBody.N);
+                    if(Mathf.Abs(b.Position.x-a.Position.x-1.25f)>.12f||Mathf.Abs(a.Position.z)+Mathf.Abs(b.Position.z)>.05f)
+                    {a.Position=Vector3.left*.625f;b.Position=Vector3.right*.625f;a.Velocity=b.Velocity=Vector3.zero;}
+                }
+            }
+            void LateUpdate()
+            {
+                if(g==null||!drive) return;
+                g.localMove=want; if(kase!=null) g.localGuard=wantGuard;
+                var a=g.shown[0];var b=g.shown[1];
+                log.Append("P,").Append(F(Now)).Append(',').Append(F(a.x)).Append(',').Append(F(a.z)).Append(',')
+                    .Append(F(b.x)).Append(',').Append(F(b.z)).Append(',').Append(F(g.view[0].Position.z)).Append(',').Append(F(g.view[1].Position.z)).Append('\n');
+                if(g.view[1].AttackId!=seenAttack){seenAttack=g.view[1].AttackId;Mark("attack "+seenAttack);}
+            }
+            // Rendering and memory cost of a real practice fight, unlocked from the display.
+            IEnumerator Perf()
+            {
+                yield return new WaitForSecondsRealtime(1.5f);
+                g.StartPractice();
+                while(g.phase!=RingMatch.Stage.Fighting) yield return null;
+                foreach(var mode in perf.Split('+'))
+                {
+                    LagRigMode(g,mode);
+                    QualitySettings.vSyncCount=mode=="sync"?1:0; Application.targetFrameRate=-1;
+                    yield return new WaitForSecondsRealtime(1.5f);
+                    using var gc=ProfilerRecorder.StartNew(ProfilerCategory.Memory,"GC Allocated In Frame");
+                    using var draws=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count");
+                    using var passes=ProfilerRecorder.StartNew(ProfilerCategory.Render,"SetPass Calls Count");
+                    using var tris=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count");
+                    var ft=new FrameTiming[1]; var frame=new System.Collections.Generic.List<float>();
+                    double cpu=0,render=0,gpu=0,alloc=0,dc=0,sp=0,tr=0; int n=0,gn=0; int gen=GC.CollectionCount(0);
+                    float end=Time.unscaledTime+8;
+                    while(Time.unscaledTime<end)
+                    {
+                        g.match.Players[0].HP=g.match.Players[1].HP=RingMatch.Health;
+                        yield return null;
+                        frame.Add(Time.unscaledDeltaTime*1000);
+                        FrameTimingManager.CaptureFrameTimings();
+                        if(FrameTimingManager.GetLatestTimings(1,ft)==1){cpu+=ft[0].cpuMainThreadFrameTime;render+=ft[0].cpuRenderThreadFrameTime;if(ft[0].gpuFrameTime>0){gpu+=ft[0].gpuFrameTime;gn++;}n++;}
+                        alloc+=gc.LastValue;dc+=draws.LastValue;sp+=passes.LastValue;tr+=tris.LastValue;
+                    }
+                    frame.Sort(); int c=frame.Count; double mean=0; foreach(var v in frame)mean+=v/c;
+                    log.Append($"PERF {mode} {Screen.width}x{Screen.height} {SystemInfo.graphicsDeviceType} frames {c} mean {F(mean)}ms p99 {F(frame[(int)(c*.99f)])}ms max {F(frame[c-1])}ms main {F(cpu/Math.Max(1,n))} render {F(render/Math.Max(1,n))} gpu {F(gpu/Math.Max(1,gn))} alloc/frame {F(alloc/c)}B gcs {GC.CollectionCount(0)-gen} draws {F(dc/c)} setpass {F(sp/c)} tris {F(tr/c)}\n");
+                }
+                File.WriteAllText(path,log.ToString());Application.Quit(0);
+            }
+            // Modes: base or sync keep the player's preset. 0, 1 and 2 select a preset.
+            static void LagRigMode(RingGame g,string mode)
+            {
+                if(int.TryParse(mode,out int preset)){g.graphics=preset;g.ApplyGraphics();}
+            }
+        }
+    }
+}

@@ -1,0 +1,71 @@
+#if DEVELOPMENT_BUILD
+using System;
+using System.Collections;
+using UnityEngine;
+
+namespace OneArmOpen
+{
+    // Test only: a practice fight with a scripted player, photographed every few frames from the player's own eyes and from the side.
+    // -feelShots FOLDER [-feelSide] [-feelEvery SECONDS] [-feelCount N]
+    public sealed partial class RingGame
+    {
+        [DefaultExecutionOrder(1000)]
+        sealed class FeelShots:MonoBehaviour
+        {
+            RingGame g; string dir; bool side; float every=.1f; int count=48;
+            static string Arg(string name){var x=Environment.GetCommandLineArgs();int i=Array.IndexOf(x,name);return i>=0?(i+1<x.Length?x[i+1]:""):null;}
+            [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+            static void Begin(){if(Arg("-feelShots")!=null)new GameObject("Feel shots").AddComponent<FeelShots>();}
+            IEnumerator Start()
+            {
+                dir=Arg("-feelShots");System.IO.Directory.CreateDirectory(dir);side=Arg("-feelSide")!=null;
+                var ci=System.Globalization.CultureInfo.InvariantCulture;
+                if(Arg("-feelEvery")!=null)every=float.Parse(Arg("-feelEvery"),ci); if(Arg("-feelCount")!=null)count=int.Parse(Arg("-feelCount"));
+                yield return new WaitForSecondsRealtime(1);
+                g=FindAnyObjectByType<RingGame>();UnityEngine.Random.InitState(7);g.shortIntro=true;g.localSkin=2;g.StartPractice();
+                while(g.phase!=RingMatch.Stage.Fighting)yield return null;
+                float next=0;int n=0,hits=0;string log="";
+                while(n<count)
+                {
+                    yield return new WaitForEndOfFrame();
+                    var me=g.match.Players[0];var foe=g.match.Players[1];
+                    if(me.HitCount+foe.HitCount!=hits){hits=me.HitCount+foe.HitCount;log+=$"{n}: hits {me.HitCount}/{foe.HitCount} hp {me.HP}/{foe.HP} {me.State}/{foe.State}\n";}
+                    if(Time.unscaledTime<next)continue;
+                    next=Time.unscaledTime+every;
+                    if(side)Aside();
+                    ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(dir,(side?"side-":"own-")+n.ToString("000")+".png"));n++;
+                }
+                System.IO.File.WriteAllText(System.IO.Path.Combine(dir,"log.txt"),log);
+                yield return new WaitForSecondsRealtime(.5f);Application.Quit();
+            }
+            void Aside(){}
+            float click,dodge;
+            void FixedUpdate()
+            {
+                if(g==null||g.phase!=RingMatch.Stage.Fighting)return;
+                var me=g.match.Players[0];var foe=g.match.Players[1];
+                var to=Vector3.ProjectOnPlane(foe.Position-me.Position,Vector3.up);
+                g.yaw=Mathf.MoveTowardsAngle(g.yaw,Mathf.Atan2(to.x,to.z)*Mathf.Rad2Deg,7);g.pitch=foe.Floored?28:10;g.freePointer=false;
+                float far=to.magnitude;
+                g.localMove=foe.Floored?new Vector2(.4f,far<2?-.6f:0):new Vector2(.3f*Mathf.Sin(Time.time*2),far>1.3f?1:0);
+                g.localSprint=far>2.4f;g.localGuard=false;
+                if(me.State==Footing.Downed){if((click-=RingMatch.Step)<0){click=.14f;g.SendAction(RingMatch.Move.Recover);}return;}
+                if((click-=RingMatch.Step)<0&&!foe.Floored&&far<(me.Sprinting?2.8f:1.9f)){click=.24f;g.SendAction(RingMatch.Move.Auto);}
+                g.match.Players[0].HP=Mathf.Max(60,me.HP);
+            }
+            // The side view follows the middle of the two fighters.
+            void LateUpdate()
+            {
+                if(!side||g==null||g.phase==RingMatch.Stage.Waiting)return;
+                g.outside=true;
+                var mid=(g.shown[0]+g.shown[1])*.5f;var line=g.shown[1]-g.shown[0];line.y=0;
+                var across=Vector3.Cross(Vector3.up,line.normalized);if(across.sqrMagnitude<.1f)across=Vector3.back;
+                if(Vector3.Dot(across,Vector3.back)<0)across=-across;
+                view=Vector3.Slerp(view==Vector3.zero?across:view,across,1-Mathf.Exp(-3*Time.deltaTime));
+                g.ringCamera.transform.position=mid+view*4.3f+Vector3.up*1.7f;g.ringCamera.transform.LookAt(mid+Vector3.up*.8f);g.ringCamera.fieldOfView=48;
+            }
+            Vector3 view;
+        }
+    }
+}
+#endif

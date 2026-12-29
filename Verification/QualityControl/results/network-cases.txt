@@ -1,0 +1,30 @@
+practice: CASE practice guard stuck False; still looking ahead False; own speed wrong by 0 m/s
+stall: CASE stall extra rival delay up to 4.99 ms; above 100 ms for 0 s; largest later rival step 9.906 cm (normally 10.025 cm)
+hitch: CASE hitch extra rival delay up to 0.95 ms; above 100 ms for 0 s; largest later rival step 9.804 cm (normally 9.924 cm)
+aim_loss30: CASE aim 26 clicks; 26 strikes; 0 left in the wrong direction; worst 0 degrees
+rim200: CASE rim teetered 9 times; worst pull back outward 0 cm; ping 217.582
+miss200: CASE miss Jab worst correction 0.464 cm; largest frame step 1.333 cm; top speed 0.8 m/s; ping 218.018
+miss200: CASE miss Hook worst correction 0.613 cm; largest frame step 2.9 cm; top speed 1.74 m/s; ping 218.135
+miss200: CASE miss Uppercut worst correction 2.571 cm; largest frame step 2.797 cm; top speed 1.678 m/s; ping 217.439
+miss200: CASE miss Punch worst correction 2.926 cm; largest frame step 3.396 cm; top speed 1.999 m/s; ping 218.832
+miss200: CASE miss Overhand worst correction 1.168 cm; largest frame step 5.897 cm; top speed 3.538 m/s; ping 217.701
+miss200: CASE miss Charged worst correction 6.491 cm; largest frame step 7.54 cm; top speed 4.524 m/s; ping 219.927
+miss300_jit30: CASE miss Jab worst correction 0.464 cm; largest frame step 1.312 cm; top speed 0.787 m/s; ping 345.787
+miss300_jit30: CASE miss Hook worst correction 0.866 cm; largest frame step 3.055 cm; top speed 1.8 m/s; ping 349.329
+miss300_jit30: CASE miss Uppercut worst correction 1.123 cm; largest frame step 2.667 cm; top speed 1.6 m/s; ping 341.36
+miss300_jit30: CASE miss Punch worst correction 1.187 cm; largest frame step 3.373 cm; top speed 2 m/s; ping 348.151
+miss300_jit30: CASE miss Overhand worst correction 5.223 cm; largest frame step 6.167 cm; top speed 3.664 m/s; ping 344.281
+miss300_jit30: CASE miss Charged worst correction 5.029 cm; largest frame step 7.019 cm; top speed 4.199 m/s; ping 341.621
+rim300: CASE rim teetered 9 times; worst pull back outward 0 cm; ping 318.15
+miss300: CASE miss Jab worst correction 0.464 cm; largest frame step 1.311 cm; top speed 0.786 m/s; ping 317.275
+miss300: CASE miss Hook worst correction 2.603 cm; largest frame step 2.969 cm; top speed 1.781 m/s; ping 319.286
+miss300: CASE miss Uppercut worst correction 1.123 cm; largest frame step 2.604 cm; top speed 1.563 m/s; ping 317.518
+miss300: CASE miss Punch worst correction 1.476 cm; largest frame step 3.317 cm; top speed 1.986 m/s; ping 321.405
+miss300: CASE miss Overhand worst correction 10.808 cm; largest frame step 7.193 cm; top speed 4.316 m/s; ping 319.079
+miss300: CASE miss Charged worst correction 5.029 cm; largest frame step 6.988 cm; top speed 4.192 m/s; ping 326.112
+lands300: CASE lands Jab worst correction 0.469 cm; largest frame step 0.097 cm; top speed 0.058 m/s; ping 320.21
+lands300: CASE lands Hook worst correction 0.905 cm; largest frame step 0.187 cm; top speed 0.112 m/s; ping 317.733
+lands300: CASE lands Uppercut worst correction 0.704 cm; largest frame step 0.145 cm; top speed 0.087 m/s; ping 320.457
+lands300: CASE lands Punch worst correction 18.228 cm; largest frame step 3.306 cm; top speed 1.957 m/s; ping 317.763
+lands300: CASE lands Overhand worst correction 83.384 cm; largest frame step 97.072 cm; top speed 57.774 m/s; ping 319.39
+lands300: CASE lands Charged worst correction 23.62 cm; largest frame step 4.293 cm; top speed 2.536 m/s; ping 319.544

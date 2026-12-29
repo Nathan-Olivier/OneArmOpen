@@ -1,0 +1,10 @@
+combo0: CASE combo punches drawn 38; changed into another punch while drawn 0; host threw 4; ping 16.903
+throw0: CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 20.424
+throwrope0: CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 16.829
+combo150: CASE combo punches drawn 43; changed into another punch while drawn 0; host threw 4; ping 170.259
+throwrope150: CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 172.123
+throw150: CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 168.859
+throwrope300: CASE throwrope new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 317.967
+combo300: CASE combo punches drawn 50; changed into another punch while drawn 0; host threw 4; ping 321.87
+throw300: CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 319.588
+throw300_jit30: CASE throw new clicks held 8 of 8; hand holds again after two clicks 0; second click punched 8; ping 341.692

@@ -1,0 +1,96 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+// Test script, not part of the game. Copy to Assets/OneArmOpen/IntroShots.cs for a development build, then remove it.
+// -introShots DIR [-introMode full|short|calm]      lobby, the way into the ring in steps, the menus
+// -introShots DIR -introHost PORT | -introJoin PORT [-introSlow S] [-introQuit S]
+//    two copies: S = seconds the guest's computer freezes when the match begins, or after which it quits
+// Writes "INTRO ..." lines: when each copy hands over control, and the slowest frames on the way.
+namespace OneArmOpen
+{
+    public sealed partial class RingGame
+    {
+        sealed class IntroShots : MonoBehaviour
+        {
+            RingGame g; string dir; float worst; int frames, over; bool host, join, count; float slow=-1, quit=-1; int matches;
+            static string Arg(string name){var x=Environment.GetCommandLineArgs();int i=Array.IndexOf(x,name);return i>=0?(i+1<x.Length?x[i+1]:""):null;}
+            static float Num(string name)=>Arg(name)==null?-1:float.Parse(Arg(name),System.Globalization.CultureInfo.InvariantCulture);
+            static double Now=>(DateTime.UtcNow-new DateTime(1970,1,1)).TotalSeconds;
+            static string N(double v)=>v.ToString("0.000",System.Globalization.CultureInfo.InvariantCulture);
+            [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+            static void Begin(){if(Arg("-introShots")!=null)new GameObject("Intro shots").AddComponent<IntroShots>();}
+            void Say(string s)=>Debug.Log("INTRO "+s);
+            IEnumerator Shot(string name){if(Application.isBatchMode)yield break;ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(dir,name+".png"));yield return null;yield return null;}
+            RingMatch.Stage was=RingMatch.Stage.Waiting; bool frozen;
+            void Update()
+            {
+                if(g==null)return;
+                if(g.Opening&&!g.freePointer||g.phase==RingMatch.Stage.Ready){g.freePointer=false;}
+                if(g.Opening){count=true;}
+                if(count){float ms=Time.unscaledDeltaTime*1000;frames++;worst=Mathf.Max(worst,ms);if(ms>33)over++;}
+                if(g.phase==was)return;
+                Say("phase "+g.phase+" at "+N(Now)+" round "+g.round+" skins "+g.skins[0]+","+g.skins[1]+" objects "+FindObjectsByType<Unity.Netcode.NetworkManager>(FindObjectsInactive.Include).Length+" rigs "+transform.root.gameObject.scene.GetRootGameObjects().Length);
+                if(g.phase==RingMatch.Stage.Fighting&&g.round==1){matches++;Say("start "+matches+" at "+N(Now)+" worst frame "+N(worst)+" ms over 33 ms "+over+" of "+frames+" ping "+N(g.pingMs));count=false;worst=frames=over=0;}
+                was=g.phase;
+                if(join&&g.phase==RingMatch.Stage.Ready&&!frozen)
+                {
+                    frozen=true;
+                    if(slow>0){Say("freeze "+slow);System.Threading.Thread.Sleep((int)(slow*1000));}
+                    if(quit>=0)StartCoroutine(Gone(quit));
+                }
+            }
+            IEnumerator Gone(float t){yield return new WaitForSecondsRealtime(t);Say("guest leaves");g.network.Shutdown();yield return new WaitForSecondsRealtime(.3f);Application.Quit();}
+            IEnumerator Start()
+            {
+                dir=Arg("-introShots");System.IO.Directory.CreateDirectory(dir);
+                while((g=FindAnyObjectByType<RingGame>())==null)yield return null;
+                host=Arg("-introHost")!=null;join=Arg("-introJoin")!=null;slow=Num("-introSlow");quit=Num("-introQuit");
+                g.upgrades=false;
+                if(host||join){yield return Pair();yield break;}
+                string mode=Arg("-introMode");g.shortIntro=mode=="short";if(mode=="calm")g.shake=0;
+                g.localSkin=2;g.skins[0]=2;yield return new WaitForSecondsRealtime(3);
+                yield return Shot("00-lobby");
+                g.OpenOptions();for(int i=0;i<3;i++){g.optionsTab=i;yield return null;yield return Shot("01-options-"+i);}
+                g.CloseOptions();yield return null;
+                for(int m=0;m<2;m++)
+                {
+                    g.StartPractice();float t0=Time.unscaledTime;int k=0;
+                    while(g.phase!=RingMatch.Stage.Fighting){if(m==0&&Time.unscaledTime-t0>k*.3f){k++;yield return Shot("02-way-"+k.ToString("00"));}yield return null;}
+                    if(m==0){yield return new WaitForSecondsRealtime(.15f);yield return Shot("03-fight");}
+                    yield return new WaitForSecondsRealtime(.6f);
+                    if(m==0){yield return Shot("04-first-person");g.freePointer=true;yield return new WaitForSecondsRealtime(.1f);yield return Shot("05-pause");g.OpenOptions();yield return null;yield return Shot("06-options-in-match");g.CloseOptions();g.freePointer=false;}
+                    g.Leave();yield return new WaitForSecondsRealtime(.4f);
+                }
+                Say("DONE");Application.Quit();
+            }
+            // Windowed pairs also show what each player sees on the way in.
+            IEnumerator PairShots()
+            {
+                while(g.phase!=RingMatch.Stage.Ready)yield return null;
+                foreach(float at in new[]{3.2f,2.2f,1.3f,.4f}){while(g.phase==RingMatch.Stage.Ready&&g.introClock>at)yield return null;yield return Shot((host?"host-":"guest-")+at.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture));}
+            }
+            IEnumerator Pair()
+            {
+                g.portText=Arg(host?"-introHost":"-introJoin");g.localSkin=host?2:3;g.skins[host?0:1]=g.localSkin;
+                if(Application.isBatchMode){QualitySettings.vSyncCount=0;Application.targetFrameRate=60;}
+                if(join)yield return new WaitForSecondsRealtime(2);
+                Say("session "+g.StartSession(host));if(!Application.isBatchMode)StartCoroutine(PairShots());float t0=Time.unscaledTime;int seen=0;
+                // Three matches in a row: the bell, a quick end, a rematch.
+                while(Time.unscaledTime-t0<40&&matches<4)
+                {
+                    if(g.phase==RingMatch.Stage.Fighting&&matches>seen)
+                    {
+                        seen=matches;yield return new WaitForSecondsRealtime(.6f);Say("control "+(g.InRing&&!g.optionsOpen)+" status "+g.status);
+                        if(host){g.match.Score[0]=g.match.TargetWins-1;g.match.Players[1].HP=0;}
+                    }
+                    if(g.phase==RingMatch.Stage.MatchOver&&!g.rematch[g.LocalIndex]){yield return new WaitForSecondsRealtime(host?1.1f:.5f);g.SendAction(RingMatch.Move.Rematch);if(join)g.OpenOptions();yield return new WaitForSecondsRealtime(.4f);}
+                    if(host&&frozen==false&&g.phase==RingMatch.Stage.Waiting&&matches==0&&g.holdSince<0&&g.status.StartsWith("Your friend's game")){frozen=true;Say("cancelled, back in the lobby, guest still connected "+(g.guest!=NoClient));break;}
+                    if(host&&g.guest==NoClient&&Time.unscaledTime-t0>8&&g.phase==RingMatch.Stage.Waiting){Say("lobby after the guest left: "+g.status);break;}
+                    yield return null;
+                }
+                Say("DONE");yield return new WaitForSecondsRealtime(.5f);Application.Quit();
+            }
+        }
+    }
+}

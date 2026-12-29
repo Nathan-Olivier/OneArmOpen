@@ -1,0 +1,154 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Profiling;
+using UnityEngine;
+
+// Test script, not part of the game. Copy to Assets/OneArmOpen/LookShots.cs for a development build, then remove it.
+// -lookShots DIR [-lookSkins 0,1]   pictures of two fighters: menu, close-ups, a fight, hurt, on the floor, knocked out
+// -lookShots DIR -lookHost PORT -lookStart SECONDS | -lookJoin PORT -lookStart SECONDS
+//    two copies change skins on a shared clock (SECONDS since 1970) and write down what each one shows
+// -lookShots DIR -lookPerf          frame time, draw calls, triangles and shadow casters for the three graphics presets
+namespace OneArmOpen
+{
+    public sealed partial class RingGame
+    {
+        sealed class LookShots : MonoBehaviour
+        {
+            RingGame g; string dir; int a, b;
+            static string Arg(string name){var x=Environment.GetCommandLineArgs();int i=Array.IndexOf(x,name);return i>=0?(i+1<x.Length?x[i+1]:""):null;}
+            [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+            static void Begin(){if(Arg("-lookShots")!=null)new GameObject("Look shots").AddComponent<LookShots>();}
+            int look=-1; float pin; bool own, onHead, onWorld; Vector3 from, at; float fov=30;
+            void LateUpdate()
+            {
+                if(!own||g==null)return;
+                var p=g.puppets[g.LocalIndex];
+                foreach(var t in new[]{p.Face,p.Body,p.Shorts,p.Upper,p.Forearm})t.gameObject.SetActive(true);
+                if(look>=0)for(int k=0;k<4;k++)g.puppets[1].Looks[k]?.SetActive(k==look);
+                var c=g.ringCamera;var o=onWorld?Vector3.zero:onHead?g.puppets[1].Joints[Head]:g.shown[1];
+                c.transform.position=o+from;c.transform.LookAt(o+at);c.fieldOfView=fov;
+            }
+            void FixedUpdate(){if(g==null)return;g.botDelay=99;if(g.practice)g.match.Players[1].Input=Vector2.zero;}
+            void Place(float gap)
+            {
+                var m=g.match;for(int i=0;i<2;i++){var p=m.Players[i];p.ResetBody();p.Position=new Vector3(i==0?-gap*.5f:gap*.5f,0,0);p.Velocity=p.Tilt=p.TiltRate=Vector3.zero;p.Facing=i==0?Vector3.right:Vector3.left;p.HP=RingMatch.Health;p.Energy=RingMatch.MaxEnergy;p.Swing=p.Recover=p.Teeter=p.RestDelay=0;p.Grip=0;p.Input=Vector2.zero;p.GuardHeld=p.Guard=false;p.Pitch=0;}
+            }
+            IEnumerator Hold(float t){float t0=Time.unscaledTime;while(Time.unscaledTime-t0<t){if(pin>0){for(int i=0;i<2;i++)g.match.Players[i].Position=new Vector3(i==0?-pin*.5f:pin*.5f,0,0);}g.yaw=90;g.pitch=4;yield return null;}}
+            IEnumerator Save(string name)
+            {
+                string file=System.IO.Path.Combine(dir,name+".png");
+                if(!own){ScreenCapture.CaptureScreenshot(file);yield return null;yield return null;yield break;}
+                // The same frame without the score and the meters.
+                yield return new WaitForEndOfFrame();
+                var rt=new RenderTexture(1280,720,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB){antiAliasing=4};
+                var c=g.ringCamera;c.targetTexture=rt;c.Render();c.targetTexture=null;RenderTexture.active=rt;
+                var t=new Texture2D(1280,720,TextureFormat.RGB24,false);t.ReadPixels(new Rect(0,0,1280,720),0,0);t.Apply();RenderTexture.active=null;
+                System.IO.File.WriteAllBytes(file,t.EncodeToPNG());Destroy(t);Destroy(rt);yield return null;
+            }
+            // Measured from the rival's feet, or from the rival's head.
+            void View(Vector3 eye,Vector3 look,float f,bool head=false){onWorld=false;own=true;from=eye;at=look;fov=f;onHead=head;}
+            IEnumerator Start()
+            {
+                dir=Arg("-lookShots");System.IO.Directory.CreateDirectory(dir);g=FindAnyObjectByType<RingGame>();
+                var s=(Arg("-lookSkins")??"0,0").Split(',');a=int.Parse(s[0]);b=int.Parse(s[1]);
+                Application.runInBackground=true;Screen.SetResolution(1280,720,FullScreenMode.Windowed);
+                g.localSkin=a;g.skins[0]=a;g.skins[1]=b;
+                yield return new WaitForSecondsRealtime(1.2f);
+                if(Arg("-lookStart")!=null){yield return Pair(Arg("-lookHost")!=null);Debug.Log("LOOK DONE");yield return new WaitForSecondsRealtime(.4f);Application.Quit();yield break;}
+                if(Arg("-lookPerf")!=null){yield return Perf();Debug.Log("LOOK DONE");Application.Quit();yield break;}
+                yield return Save("00-menu");
+                g.upgrades=false;g.StartPractice();g.skins[0]=a;g.skins[1]=b;
+                while(g.phase!=RingMatch.Stage.Fighting){g.freePointer=false;yield return null;}
+                g.skins[0]=a;g.skins[1]=b;
+                if(Arg("-lookSplash")!=null)goto splash;
+                Place(1.5f);yield return Hold(.6f);yield return Save("01-first-person");
+                Place(5);pin=5;yield return Hold(.8f);
+                View(new Vector3(-2.9f,1.25f,-1.9f),new Vector3(0,.95f,0),38);yield return Hold(.1f);yield return Save("02-front");
+                View(new Vector3(-.1f,1.15f,-3.1f),new Vector3(0,.95f,0),38);yield return Hold(.1f);yield return Save("03-side");
+                View(new Vector3(2.5f,1.5f,-1.7f),new Vector3(0,.95f,0),38);yield return Hold(.1f);yield return Save("04-back");
+                View(new Vector3(-1.6f,.05f,-.75f),Vector3.zero,40,true);yield return Hold(.1f);yield return Save("05-face");
+                pin=0;View(new Vector3(-.6f,1.5f,-4.2f),new Vector3(-.6f,.95f,0),34);Place(1.35f);yield return Hold(.1f);
+                g.match.Queue(1,RingMatch.Move.Hook);yield return Hold(.34f);yield return Save("06-hook");yield return Hold(.8f);
+                Place(1.35f);g.match.Players[1].Energy=10;g.match.Queue(0,RingMatch.Move.Punch);yield return Hold(.42f);yield return Save("07-hit");yield return Hold(.8f);
+                View(new Vector3(-1.6f,.05f,-.75f),Vector3.zero,40,true);
+                Place(5);pin=5;yield return Hold(.5f);g.match.Players[1].Wobble(1.4f);yield return Hold(.35f);yield return Save("08-stagger-face");look=2;yield return null;yield return Save("08-knocked-out-face");look=-1;pin=0;
+                View(new Vector3(-.2f,1.6f,-3.4f),new Vector3(.2f,.6f,0),42);
+                Place(1.6f);g.match.Players[1].Unbalance(Vector3.right,9);yield return Hold(.3f);yield return Save("09-falling");yield return Hold(1);
+                View(new Vector3(.2f,2.3f,-2.3f),new Vector3(.3f,.2f,0),42);yield return Hold(.1f);yield return Save("10-floor");
+                Place(5);pin=5;yield return Hold(.5f);pin=0;g.match.Players[1].HP=0;
+                yield return Hold(1.4f);var n=g.puppets[1].Face.forward*1.7f;n.y=Mathf.Max(n.y,.7f);View(n,Vector3.zero,46,true);yield return Hold(.05f);yield return Save("11-knocked-out");
+                while(g.phase!=RingMatch.Stage.Fighting)yield return Hold(.05f);
+                Place(1.5f);yield return Hold(.2f);View(new Vector3(-9,6.5f,-13),new Vector3(-1,-.5f,0),50);yield return Hold(.1f);yield return Save("12-arena");
+                View(new Vector3(-6,1.6f,-2.4f),new Vector3(1,1.1f,0),62);g.match.Players[0].HP=0;yield return Hold(1);yield return Save("13-winner");
+                while(g.phase!=RingMatch.Stage.Fighting)yield return Hold(.05f);
+                splash:
+                Place(1.5f);g.match.Players[1].Position=new Vector3(8.2f,-.4f,0);View(new Vector3(-1,1.6f,-1.2f),new Vector3(8,.2f,0),62);onWorld=true;yield return Hold(.1f);
+                float t1=Time.unscaledTime;while(!g.puppets[1].Wet&&Time.unscaledTime-t1<3)yield return Hold(.01f);
+                Debug.Log("LOOK SPLASH after "+(Time.unscaledTime-t1)+" wet "+g.puppets[1].Wet+" hip "+g.puppets[1].Joints[Hip]+" drop "+g.drops[0].position+" phase "+g.phase);
+                yield return Hold(.45f);yield return Save("14-splash");View(new Vector3(14,.6f,-6),new Vector3(7.4f,-1.4f,0),52);onWorld=true;yield return Hold(.02f);yield return Save("14-splash-outside");
+                if(Arg("-lookSplash")!=null){Application.Quit();yield break;}
+                foreach(var map in new[]{Arena.Ice,Arena.Gym,Arena.Roof})
+                {
+                    g.Leave();yield return Hold(.2f);g.selectedMap=map;g.StartPractice();g.skins[0]=a;g.skins[1]=b;
+                    while(g.phase!=RingMatch.Stage.Fighting){g.freePointer=false;yield return null;}
+                    Place(1.5f);View(new Vector3(-7,5,-10.5f),new Vector3(0,.2f,0),50);yield return Hold(.2f);yield return Save("15-"+map);
+                }
+                Debug.Log("LOOK DONE");yield return new WaitForSecondsRealtime(.4f);Application.Quit();
+            }
+            static double Now=>(DateTime.UtcNow-new DateTime(1970,1,1)).TotalSeconds;
+            void Note(string when)
+            {
+                string Model(int i)=>g.puppets[i].Face.GetComponent<MeshFilter>().sharedMesh.name;
+                Debug.Log("LOOK PAIR "+when+" | "+g.puppets[0].Skin+","+g.puppets[1].Skin+" | "+Model(0)+","+Model(1)+" | gloves "+g.puppets[0].Glove.GetComponent<Renderer>().sharedMaterial.name+","+g.puppets[1].Glove.GetComponent<Renderer>().sharedMaterial.name);
+            }
+            void Wear(int skin){while(g.localSkin!=skin)g.CycleSkin();}
+            IEnumerator Pair(bool host)
+            {
+                string port=Arg(host?"-lookHost":"-lookJoin");double start=double.Parse(Arg("-lookStart"));
+                WaitUntil At(double t)=>new WaitUntil(()=>Now>=start+t+(t<2?0:1.5));
+                IEnumerator Meet(){g.address="127.0.0.1";g.portText=port;g.StartSession(host);if(host)g.usingRelay=true;yield return null;}
+                g.upgrades=false;PlayerPrefs.DeleteKey(SkinPrefKey);g.localSkin=0;
+                yield return At(host?0:.6);yield return Meet();
+                yield return At(2);Note("first-choice");
+                for(int k=0;k<16;k++){yield return At(2.2+k*.5);Wear(host?k%4:k/4);yield return At(2.2+k*.5+.42);Note("lobby-"+k);}
+                yield return At(10.4);Wear(host?3:2);
+                yield return At(10.8);if(!host){int mine=g.localSkin;g.localSkin=9;g.SendInput(true);g.localSkin=mine;}
+                yield return At(11.2);Note("after-unknown");
+                if(host)g.StartHostedRound();
+                yield return At(13.5);Note("fight");yield return Save("20-fight-"+(host?"host":"guest"));
+                if(host){g.match.Score[0]=g.match.TargetWins-1;g.match.Players[1].HP=0;}
+                yield return At(14.6);Note("match-over");yield return Save("21-over-"+(host?"host":"guest"));g.SendAction(RingMatch.Move.Rematch);
+                yield return At(17.5);Note("rematch");
+                if(!host)g.Leave();
+                yield return At(18.6);if(!host)yield return Meet();
+                yield return At(20.4);Note("rejoined");
+                if(host)g.StartHostedRound();
+                yield return At(22.6);Note("fight-again");
+                // The game keeps the last choice. This test must not leave one behind.
+                PlayerPrefs.DeleteKey(SkinPrefKey);PlayerPrefs.Save();
+            }
+            static string Middle(List<long> v){v.Sort();return v[v.Count/2]+" ("+v[0]+" to "+v[v.Count-1]+")";}
+            IEnumerator Perf()
+            {
+                QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
+                g.upgrades=false;g.StartPractice();g.skins[0]=a;g.skins[1]=b;
+                while(g.phase!=RingMatch.Stage.Fighting){g.freePointer=false;yield return null;}
+                var names=new[]{"Batches Count","Draw Calls Count","SetPass Calls Count","Triangles Count","Vertices Count","Shadow Casters Count"};
+                for(int preset=0;preset<3;preset++)
+                {
+                    g.graphics=preset;g.ApplyGraphics();Place(2.2f);g.skins[0]=a;g.skins[1]=b;yield return Hold(1);
+                    QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
+                    var rec=new ProfilerRecorder[names.Length];for(int i=0;i<names.Length;i++)rec[i]=ProfilerRecorder.StartNew(ProfilerCategory.Render,names[i]);
+                    var seen=new List<long>[names.Length];for(int i=0;i<names.Length;i++)seen[i]=new List<long>();
+                    var gpu=ProfilerRecorder.StartNew(ProfilerCategory.Render,"GPU Frame Time");
+                    var frames=new List<float>();float t0=Time.unscaledTime;double gp=0;int gn=0;
+                    while(Time.unscaledTime-t0<6){Place(2.2f);g.freePointer=false;g.yaw=90;g.pitch=4;yield return null;frames.Add(Time.unscaledDeltaTime*1000);for(int i=0;i<names.Length;i++)if(rec[i].LastValue>0)seen[i].Add(rec[i].LastValue);if(gpu.LastValue>0){gp+=gpu.LastValue*1e-6;gn++;}}
+                    frames.Sort();string line="LOOK PERF "+GraphicsNames[preset]+" skins "+a+","+b+" frames "+frames.Count+" median ms "+frames[frames.Count/2].ToString("F2")+" p95 ms "+frames[(int)(frames.Count*.95f)].ToString("F2")+" gpu ms "+(gn>0?(gp/gn).ToString("F2"):"n/a");
+                    for(int i=0;i<names.Length;i++){line+=" | "+names[i]+" "+(seen[i].Count>0?Middle(seen[i]):"n/a");rec[i].Dispose();}
+                    gpu.Dispose();Debug.Log(line);
+                }
+            }
+        }
+    }
+}

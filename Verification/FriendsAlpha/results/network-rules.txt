@@ -1,0 +1,10 @@
+rtt50: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt50_jit20: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt150_jit40: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt300_jit30: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt0: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt100_jit30_loss5: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt300: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt100: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.018; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt150: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 
+rtt100_jit30: AGREE on       37 events; numbers AGREE on 44, only on one screen 0, worst pos 0.001 hp 0.000 stamina 0.000 speed 0.000; done host 1 guest 1; failed checks 0; errors 0  | host 

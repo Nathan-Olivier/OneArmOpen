@@ -1,0 +1,64 @@
+new stamina, seeds 1-5
+ping 0: rounds won by host 18, by guest 17, nobody 0
+host clicks 160 in range 140 missed 34
+guest clicks 154 in range 140 missed 28
+new stamina, seeds 1-5
+ping 100: rounds won by host 22, by guest 14, nobody 0
+host clicks 164 in range 153 missed 30
+guest clicks 134 in range 112 missed 24
+new stamina, seeds 1-5
+ping 150: rounds won by host 27, by guest 7, nobody 0
+host clicks 171 in range 150 missed 33
+guest clicks 136 in range 112 missed 43
+new stamina, seeds 1-5
+ping 300: rounds won by host 22, by guest 6, nobody 0
+host clicks 160 in range 145 missed 37
+guest clicks 144 in range 99 missed 45
+new stamina, seeds starting at 6
+ping 0: rounds won by host 17, by guest 17, nobody 0
+host clicks 143 in range 128 missed 23
+guest clicks 164 in range 147 missed 30
+new stamina, seeds starting at 6
+ping 100: rounds won by host 19, by guest 12, nobody 0
+host clicks 145 in range 130 missed 29
+guest clicks 158 in range 129 missed 43
+new stamina, seeds starting at 6
+ping 150: rounds won by host 23, by guest 10, nobody 0
+host clicks 156 in range 149 missed 33
+guest clicks 128 in range 111 missed 33
+new stamina, seeds starting at 6
+ping 300: rounds won by host 23, by guest 6, nobody 0
+host clicks 177 in range 158 missed 54
+guest clicks 155 in range 112 missed 59
+old stamina, seeds starting at 1
+ping 0: rounds won by host 16, by guest 16, nobody 0
+host clicks 150 in range 129 missed 29
+guest clicks 151 in range 135 missed 28
+old stamina, seeds starting at 6
+ping 0: rounds won by host 21, by guest 18, nobody 0
+host clicks 153 in range 136 missed 24
+guest clicks 141 in range 129 missed 16
+old stamina, seeds starting at 1
+ping 100: rounds won by host 22, by guest 11, nobody 0
+host clicks 152 in range 139 missed 24
+guest clicks 130 in range 117 missed 35
+old stamina, seeds starting at 6
+ping 100: rounds won by host 18, by guest 13, nobody 0
+host clicks 149 in range 135 missed 33
+guest clicks 146 in range 116 missed 33
+old stamina, seeds starting at 1
+ping 150: rounds won by host 22, by guest 12, nobody 0
+host clicks 156 in range 134 missed 24
+guest clicks 132 in range 111 missed 28
+old stamina, seeds starting at 6
+ping 150: rounds won by host 25, by guest 11, nobody 0
+host clicks 163 in range 154 missed 37
+guest clicks 132 in range 115 missed 36
+old stamina, seeds starting at 1
+ping 300: rounds won by host 23, by guest 4, nobody 0
+host clicks 166 in range 154 missed 38
+guest clicks 149 in range 101 missed 47
+old stamina, seeds starting at 6
+ping 300: rounds won by host 20, by guest 7, nobody 0
+host clicks 165 in range 157 missed 58
+guest clicks 162 in range 106 missed 54

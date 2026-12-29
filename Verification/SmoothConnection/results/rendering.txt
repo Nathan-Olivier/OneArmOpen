@@ -1,0 +1,5 @@
+PERF base 1280x800 Metal frames 16652 mean 0.48ms p99 1.222ms max 2.438ms main 0.323 render 0.236 gpu 0.476 alloc/frame 4519.708B gcs 66 draws 144.305 setpass 92.311 tris 8914.132
+PERF base 1280x800 Metal frames 16756 mean 0.477ms p99 1.208ms max 2.286ms main 0.316 render 0.234 gpu 0.467 alloc/frame 3237.05B gcs 48 draws 144.745 setpass 93.282 tris 8842.064
+PERF 0 1280x800 Metal frames 17033 mean 0.47ms p99 1.458ms max 2.112ms main 0.289 render 0.224 gpu 0.457 alloc/frame 2982.905B gcs 43 draws 114.378 setpass 86.192 tris 5180.385
+PERF 1 1280x800 Metal frames 16632 mean 0.481ms p99 1.233ms max 3.905ms main 0.32 render 0.253 gpu 0.471 alloc/frame 2997.711B gcs 42 draws 137.151 setpass 90.061 tris 8039.86
+PERF 2 1280x800 Metal frames 16289 mean 0.491ms p99 1.25ms max 1.646ms main 0.379 render 0.311 gpu 0.482 alloc/frame 3247.438B gcs 46 draws 143.285 setpass 93.335 tris 7847.903

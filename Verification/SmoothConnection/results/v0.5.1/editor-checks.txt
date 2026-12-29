@@ -1,0 +1,364 @@
+== RubberBones: 24 passed ==
+PASS tuning asset loads
+PASS 60 seconds idle, bounded sway and no root drift
+PASS stable upright idle
+PASS steer in one tick before the torso finishes its pivot
+PASS alternating lifted feet and planted support, held ticks 45
+PASS walking lean and forward drive
+PASS coast and settle 0,620169
+PASS chest follows yaw after settling
+PASS reverse within 180 ms
+PASS external impulse triggers catch step
+PASS head and hip separate during stumble
+PASS recovers without losing control
+PASS body collision separates both and loads the stance
+PASS both recover after collision
+PASS punch transfers weight before impact
+PASS contact inflicts one clean hit
+PASS no extra damage from follow-through
+PASS grip transfers momentum
+PASS release restores hand
+PASS heel recovery grace
+PASS ring-out below death plane
+PASS reset body, wounds, grip and momentum
+PASS both feet reset on floor
+PASS 1800 moving pivot ticks with sign changes
+
+== Duel: 46 passed ==
+PASS windup before impact
+PASS clean hit deals 15
+PASS front guard reduces damage to 3 and costs energy
+PASS guard does not protect back
+PASS low stamina rejects attack
+PASS rest restores attack
+PASS miss commits to original aim and stumbles
+PASS counter during miss deals 22
+PASS simultaneous knockout draws
+PASS edge recovery window
+PASS move back onto platform
+PASS edge recovery window
+PASS grab a handle to save a fall
+PASS edge recovery window
+PASS missed save awards fall point
+PASS round reset clears damage, fatigue and edge state
+PASS cannot grab rival behind back
+PASS mutual grips
+PASS both can release
+PASS overextended grip breaks
+PASS spring compression and rebound
+PASS stable after rebound
+PASS idle feet stay planted
+PASS step and stop
+PASS one hit per committed swing
+PASS death breaks hold
+PASS score 2
+PASS score 3
+PASS score 4
+PASS score 5
+PASS score 6
+PASS score 7
+PASS score 8
+PASS score 9
+PASS nine wins end match
+PASS one vote preserves score
+PASS both votes reset match
+PASS heavy hit moves torso off base
+PASS posture self-corrects without a death
+PASS closing, square and glancing impulse ordering
+PASS symmetric simultaneous impacts
+PASS tension moves both fighters
+PASS outside handle range
+PASS takes handle
+PASS release handle
+PASS 300 repeated rope contacts at speeds 3 through 19
+
+== Impact: 52 passed ==
+PASS head and neck
+PASS head angular recoil
+PASS neck damping
+PASS body shot, id 2
+PASS leg shot, id 9
+PASS guard absorbs contact at glove
+PASS overhead miss
+PASS late punch buffers
+PASS heavy hit knocks down without a point
+PASS body yields at knockdown
+PASS active stand-up
+PASS turn release has throw momentum
+PASS item occupies glove
+PASS can drop hammer then grip
+PASS hook pulls from spawn
+PASS shield
+PASS shock drains stamina
+PASS turning flail
+PASS spring reach
+PASS ice slides farther
+PASS timed launch pad
+PASS narrow bridge
+PASS roof void
+PASS no picks after draw
+PASS draft after point 1
+PASS two traits and one equipment choice
+PASS picks locked, gear restored, wounds reset
+PASS draft after point 2
+PASS two traits and one equipment choice
+PASS picks locked, gear restored, wounds reset
+PASS draft after point 3
+PASS two traits and one equipment choice
+PASS picks locked, gear restored, wounds reset
+PASS draft after point 4
+PASS two traits and one equipment choice
+PASS picks locked, gear restored, wounds reset
+PASS draft after point 5
+PASS two traits and one equipment choice
+PASS picks locked, gear restored, wounds reset
+PASS draft after point 6
+PASS two traits and one equipment choice
+PASS picks locked, gear restored, wounds reset
+PASS draft after point 7
+PASS two traits and one equipment choice
+PASS picks locked, gear restored, wounds reset
+PASS draft after point 8
+PASS two traits and one equipment choice
+PASS picks locked, gear restored, wounds reset
+PASS no draft on win
+PASS new match empty
+PASS AFK auto-pick
+PASS 1800 rotating ticks, maximum joint radius 2,344554
+
+== HeavyHands: 110 passed ==
+PASS Jab stamina 11
+PASS Jab windup 100ms dmg 8 vel (1.33, 0.00, 0.00) zone 0
+PASS Jab one impact only
+PASS Straight stamina 22
+PASS Straight windup 220ms dmg 15 vel (2.55, 0.60, 0.00) zone 0
+PASS Straight one impact only
+PASS Hook stamina 25
+PASS Hook windup 240ms dmg 17 vel (2.32, 0.39, 1.23) zone 0
+PASS sideways torque
+PASS Hook one impact only
+PASS Uppercut stamina 24
+PASS Uppercut windup 220ms dmg 16 vel (2.14, 2.50, 0.00) zone 0
+PASS vertical lift
+PASS Uppercut one impact only
+PASS Overhand stamina 32
+PASS Overhand windup 340ms dmg 22 vel (3.26, 0.33, 0.00) zone 0
+PASS Overhand one impact only
+PASS Charged stamina 43
+PASS Charged windup 240ms dmg 34 vel (4.83, 1.25, 0.00) zone 0
+PASS extra full charge damage
+PASS Charged one impact only
+PASS Running stamina 29
+PASS Running windup 200ms dmg 20 vel (4.92, 0.83, 0.00) zone 0
+PASS forward drive
+PASS Running one impact only
+PASS Jab -> Straight accepted
+PASS Jab -> Straight connected, 200ms, range 1,107893 hp 126
+PASS Jab -> Hook accepted
+PASS Jab -> Hook connected, 220ms, range 1,258404 hp 124
+PASS Hook -> Uppercut accepted
+PASS Hook -> Uppercut connected, 200ms, range 1,735313 hp 116
+PASS guard breaks combo
+PASS looking away cannot link
+PASS late input is independent
+PASS mashing too early cannot spend or cancel
+PASS three-hit chain stops
+PASS heavy miss carries forward and pitches torso Miss (-6.30, 0.00, 0.00) (-2.95, 0.00, 0.00)
+PASS timed counter jab gets bonus
+PASS fake charge release rejected
+PASS focus loss cancels without firing
+PASS stale charge expires
+PASS taking hit interrupts charge
+PASS cannot buy charge at tap price
+PASS no guard punch
+PASS one hand cannot grab and punch
+PASS no punches from knockdown
+PASS duplicate inputs cannot double hit
+PASS can steer while punching
+PASS symmetric simultaneous Jab
+PASS symmetric simultaneous Straight
+PASS symmetric simultaneous Hook
+PASS symmetric simultaneous Uppercut
+PASS symmetric simultaneous Overhand
+PASS symmetric simultaneous Charged
+PASS symmetric simultaneous Running
+PASS aimed injury 0 actual 0
+PASS disorientation rotates head
+PASS zone 0 recovered without healing HP
+PASS aimed injury 1 actual 1
+PASS zone 1 recovered without healing HP
+PASS aimed injury 2 actual 2
+PASS torso hit compromises balance
+PASS zone 2 recovered without healing HP
+PASS aimed injury 3 actual 3
+PASS zone 3 recovered without healing HP
+PASS aimed injury 4 actual 4
+PASS zone 4 recovered without healing HP
+PASS aimed injury 5 actual 5
+PASS reduced punch force and speed 5
+PASS zone 5 recovered without healing HP
+PASS aimed injury 6 actual 6
+PASS reduced punch force and speed 6
+PASS zone 6 recovered without healing HP
+PASS aimed injury 7 actual 7
+PASS reduced punch force and speed 7
+PASS zone 7 recovered without healing HP
+PASS aimed injury 8 actual 8
+PASS reduced punch force and speed 8
+PASS zone 8 recovered without healing HP
+PASS aimed injury 9 actual 9
+PASS leg stability impaired 9
+PASS zone 9 recovered without healing HP
+PASS aimed injury 10 actual 10
+PASS leg stability impaired 10
+PASS zone 10 recovered without healing HP
+PASS aimed injury 11 actual 11
+PASS traction impaired 11
+PASS zone 11 recovered without healing HP
+PASS aimed injury 12 actual 12
+PASS leg stability impaired 12
+PASS zone 12 recovered without healing HP
+PASS aimed injury 13 actual 13
+PASS leg stability impaired 13
+PASS zone 13 recovered without healing HP
+PASS aimed injury 14 actual 14
+PASS traction impaired 14
+PASS zone 14 recovered without healing HP
+PASS aiming high misses idle glove
+PASS reduced leg drive, matched healthy vs hurt 4,162436 / 4,057302
+PASS charge threshold at 460 ms
+PASS tap below threshold
+PASS defender has movement and guard between links
+PASS mouse directions
+PASS Jab max forward glove 0,5185814 m, shoulder 26,85089 deg, hip 0,02633192 m
+PASS Straight max forward glove 0,712903 m, shoulder 34,85534 deg, hip 0,06944654 m
+PASS Hook max forward glove 0,6919163 m, shoulder 51,90979 deg, hip 0,09026617 m
+PASS Uppercut max forward glove 0,4624472 m, shoulder 34,22261 deg, hip 0,108119 m
+PASS Overhand max forward glove 0,8434736 m, shoulder 42,82162 deg, hip 0,08791147 m
+PASS Charged max forward glove 0,7923403 m, shoulder 48,363 deg, hip 0,1049413 m
+PASS Running max forward glove 1,023254 m, shoulder 38,38294 deg, hip 0,09270116 m
+
+== DownButNotOut: 56 passed ==
+PASS light hit does nothing
+PASS moderate hit staggers without a prompt
+PASS staggered fighter can still fight
+PASS balance returns after a stagger
+PASS a second hit while staggered makes the fall
+PASS ordinary fall starts an 8 s count, presses 12
+PASS presses scale 12 / 21 / 29
+PASS body lies on the floor, head 0,4358517 hips 0,2715568
+PASS no walking or punching from the floor
+PASS 5.6 presses a second gets up in 3,62 s for 21
+PASS stands up through the body, head 0,6277306 0,8272855 1,605899
+PASS stun limited after standing
+PASS protected after standing
+PASS protection ends
+PASS macro limited to 8,823529 presses a second
+PASS three bunched presses all count
+PASS hold to recover beats the hardest count in 6,82 s
+PASS holding and pressing do not add up
+PASS last press cannot start an overhand
+PASS overhand works again after the pause
+PASS still counting at 7.9 s
+PASS failed recovery is a technical knockout for one point
+PASS everything resets between rounds
+PASS double technical knockout replays
+PASS health and technical knockout together replay
+PASS ring-out and technical knockout together replay
+PASS health knockout
+PASS ring-out
+PASS small hits add no stun
+PASS head stun is highest 38,4 / 19,2 / 9,6
+PASS stun waits
+PASS stun fades
+PASS full stun causes a knockdown
+PASS floor hit does 6 and does not extend the count
+PASS no knockdown lock: 5 knockdowns in 60 s, 29,04047 s standing, longest down 6,28
+PASS grabs the rope between handles
+PASS holding on survives an ordinary hit
+PASS severe hit knocks a holder down
+PASS downed fighter can catch a rope
+PASS downed fighter cannot hold the rival
+PASS limp body slides to rest at the rim, x 6,398561
+PASS downed fighter saves a fall with a rail
+PASS a hard shove still carries a limp body out
+PASS holding costs stamina 6,999969
+PASS hold ends after 3,24 s
+PASS no instant second hold
+PASS can hold again after a rest
+PASS turning swings the rival around (0.79, 0.00, -0.78)
+PASS throws scale: light 1,352798 for 14,61519, heavy 5,375839 for 38,14, tired 2,354654 for 20, plain release 0 for 0,1399994
+PASS downed rival can be thrown at 4,550863 without restarting the count
+PASS downed rival can be grabbed
+PASS downed rival can be dragged 1,922157 m
+PASS recovering breaks the hold
+PASS no immediate second pin
+PASS repeat knockdowns get harder 14 / 16 / 18
+PASS 600 s of random fighting stays stable, reach 2,486923, rounds 20 Technical=11 Health=5 RingOut=4
+
+== ImpactCombinations: 5 passed ==
+PASS Ring all 133 pairings reached contact
+PASS Ice all 133 pairings reached contact
+PASS Gym all 133 pairings reached contact
+PASS Roof all 133 pairings reached contact
+PASS bounded pose throughout 532 setups, max radius 2,561328
+
+== SmoothConnection: 56 passed ==
+PASS packed state matches the host in 2000 samples of random fighting over 3 rounds
+PASS state message is 444 bytes, was 894
+PASS extreme values survive packing
+PASS 200 ms look-ahead, sharp side to side (worst 6,0 cm, mean 1,7 cm)
+PASS 200 ms look-ahead, running and turning (worst 2,6 cm, mean 0,7 cm)
+PASS 200 ms look-ahead, raising the guard (worst 6,0 cm, mean 1,2 cm)
+PASS 200 ms look-ahead, into the ropes and back (worst 2,5 cm, mean 0,8 cm)
+PASS 200 ms look-ahead, walking into the rival (worst 3,1 cm, mean 0,7 cm)
+PASS look-ahead cannot drop a fighter off the edge
+PASS look-ahead cannot change health or score
+PASS look-ahead changes no field of the received state (5435 characters compared)
+PASS no look-ahead with Grip 1
+PASS no look-ahead with Grip 2
+PASS no look-ahead with HP 0
+PASS no look-ahead with Teeter -1
+PASS no look-ahead while Downed
+PASS no look-ahead while Recovering
+PASS no look-ahead while Eliminated
+PASS look-ahead continues while a heel hangs over the rim
+PASS 300 ms look-ahead, missed Jab (worst 0,1 cm of 11 cm lunge)
+PASS 300 ms look-ahead, missed Hook (worst 1,5 cm of 117 cm lunge)
+PASS 300 ms look-ahead, missed Uppercut (worst 5,9 cm of 88 cm lunge)
+PASS 300 ms look-ahead, missed Punch (worst 1,8 cm of 143 cm lunge)
+PASS 300 ms look-ahead, missed Overhand (worst 11,2 cm of 222 cm lunge)
+PASS 300 ms look-ahead, missed Charged (worst 11,8 cm of 273 cm lunge)
+PASS near miss of a standing rival, Jab (missed 12: worst 0 cm, 0 seen late; landed 2: 0 wrongly seen as a miss)
+PASS near miss of a standing rival, Hook (missed 12: worst 1 cm, 0 seen late; landed 2: 0 wrongly seen as a miss)
+PASS near miss of a standing rival, Uppercut (missed 12: worst 6 cm, 0 seen late; landed 2: 0 wrongly seen as a miss)
+PASS near miss of a standing rival, Punch (missed 12: worst 2 cm, 0 seen late; landed 2: 0 wrongly seen as a miss)
+PASS near miss of a standing rival, Overhand (missed 12: worst 11 cm, 0 seen late; landed 2: 0 wrongly seen as a miss)
+PASS near miss of a standing rival, Charged (missed 12: worst 12 cm, 0 seen late; landed 2: 0 wrongly seen as a miss)
+PASS punches past the side of a standing rival (missed 7: worst 1 cm, 0 seen late; landed 2: 0 wrongly seen as a miss)
+PASS 25 punches from far too high to far too low at a standing rival, at most two unclear (missed 8: worst 76 cm, 1 seen late; landed 17: 1 wrongly seen as a miss)
+PASS a walking rival is never wrongly seen as missed (missed 48: worst 75 cm, 14 seen late; landed 16: 0 wrongly seen as a miss)
+PASS a late punch goes where it was clicked
+PASS the aim of a click does not turn the fighter
+PASS a late grab reaches where it was clicked
+PASS a swing knows its click
+PASS a refused click leaves the running swing alone
+PASS a click that waits for the arm keeps its number, on the host and in the look-ahead
+PASS a host drawing slowly still leaves the rival smooth (past the newest update in 20% of frames at 60 fps, 20% at 30, 20% at 24)
+PASS a line that always delivers in bunches still leaves the rival smooth (past the newest update in 12% of frames at 120 ms, 13% at 150 ms)
+PASS a 0.8 s stall adds no lasting delay to the rival (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a 0.3 s stall adds no lasting delay to the rival (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a 0,3 s stall whose backlog arrives over 17 ms adds no lasting delay (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a 0,5 s stall whose backlog arrives over 34 ms adds no lasting delay (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a 0,8 s stall whose backlog arrives over 17 ms adds no lasting delay (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a 0,8 s stall whose backlog arrives over 50 ms adds no lasting delay (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a 1,2 s stall whose backlog arrives over 34 ms adds no lasting delay (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a 1,2 s stall whose backlog arrives over 100 ms adds no lasting delay (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a 2 s stall whose backlog arrives over 50 ms adds no lasting delay (at most 3 ms extra, above 100 ms for 0,0 s)
+PASS a line that gets faster never makes the rival jump back (at most 0 ms extra, above 100 ms for 0,0 s)
+PASS a line that really gets 150 ms slower is followed without going back in time (at most 153 ms extra, above 100 ms for 19,3 s)
+PASS a host never uses the guest's look-ahead
+PASS a guest does use it
+PASS a new session forgets the old look-ahead
+INFO look-ahead of 12 steps costs 40 µs including reflection
+

@@ -1,0 +1,15 @@
+Two copies, first punch allowed on the guest minus on the host, four matches in a row.
+quits | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host lobby after the guest left: Friend disconnected. Waiting on UDP 9150...
+    guest guest leaves
+quits_late | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host lobby after the guest left: Friend disconnected. Waiting on UDP 9160...
+    guest guest leaves
+plain | starts host 4 guest 4 | guest after host, ms [-13, -7, -2, -4] | errors 0
+ping150 | starts host 4 guest 4 | guest after host, ms [-15, -12, -9, -23] | errors 0
+ping300 | starts host 4 guest 4 | guest after host, ms [-3, -9, -11, -19] | errors 0
+slow3 | starts host 4 guest 4 | guest after host, ms [5, -25, -14, -16] | errors 0
+    guest freeze 3
+slow14 | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host cancelled, back in the lobby, guest still connected True
+    guest freeze 14

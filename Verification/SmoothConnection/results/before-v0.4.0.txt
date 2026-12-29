@@ -1,0 +1,9 @@
+condition           | own move p95 |own uneven |rival uneven |rival behind | punch ok p95 | n |  kB/s  pkt  max
+rtt0                |    67 ms  100|      0.1% |        0.1% |       28 ms |    17 ms   34| 24|  47.3   52  946   host's own move 50 ms, uneven 0.0%, own offset 20 ms err 1.8cm rival err 1.7cm
+rtt50               |   134 ms  151|      0.1% |        0.0% |       56 ms |    67 ms  100| 24|  47.2   52  946   host's own move 50 ms, uneven 0.0%, own offset 44 ms err 1.7cm rival err 1.8cm
+rtt100              |   183 ms  188|      0.0% |        0.0% |       76 ms |   117 ms  150| 24|  47.1   52  946   host's own move 50 ms, uneven 0.0%, own offset 68 ms err 2.1cm rival err 2.1cm
+rtt150              |   234 ms  251|      0.0% |        0.0% |      104 ms |   169 ms  184| 24|  47.0   52  946   host's own move 50 ms, uneven 0.0%, own offset 96 ms err 1.5cm rival err 1.6cm
+rtt50_jit20         |   134 ms  167|      3.3% |        2.0% |       60 ms |    85 ms  134| 24|  47.1   52  946   host's own move 50 ms, uneven 0.0%, own offset 52 ms err 1.8cm rival err 1.8cm
+rtt100_jit30        |   200 ms  233|      5.4% |        2.5% |       88 ms |   150 ms  184| 24|  47.0   51  946   host's own move 50 ms, uneven 0.0%, own offset 80 ms err 2.1cm rival err 2.1cm
+rtt150_jit40        |   284 ms  317|      7.1% |        4.7% |      116 ms |   210 ms  234| 24|  46.9   51  946   host's own move 49 ms, uneven 0.0%, own offset 108 ms err 2.5cm rival err 2.3cm
+rtt100_jit30_loss5  |   201 ms  233|      5.7% |        3.1% |       88 ms |   159 ms  384| 24|  47.1   52  946   host's own move 50 ms, uneven 0.0%, own offset 80 ms err 2.2cm rival err 2.0cm

@@ -1,0 +1,22 @@
+more guard    won 48 lost 31 none 1 | 61% | ring-outs 7 | 15 s a round
+none          won 40 lost 40 none 0 | 50% | ring-outs 8 | 15 s a round
+Hammer        won 42 lost 37 none 1 | 53% | ring-outs 14 | 17 s a round
+Spring        won 45 lost 35 none 0 | 56% | ring-outs 36 | 20 s a round
+Hook          won 50 lost 30 none 0 | 62% | ring-outs 9 | 16 s a round
+OpenHand      won 44 lost 33 none 3 | 57% | ring-outs 16 | 17 s a round
+Haymaker      won 34 lost 46 none 0 | 42% | ring-outs 5 | 15 s a round
+DrumRoll      won 34 lost 45 none 1 | 43% | ring-outs 7 | 15 s a round
+SlipStep      won 36 lost 44 none 0 | 45% | ring-outs 2 | 16 s a round
+Bulldozer     won 40 lost 39 none 1 | 51% | ring-outs 11 | 15 s a round
+RopeRocket    won 47 lost 32 none 1 | 59% | ring-outs 7 | 14 s a round
+Concrete      won 46 lost 33 none 1 | 58% | ring-outs 4 | 14 s a round
+Feather       won 31 lost 49 none 0 | 39% | ring-outs 13 | 15 s a round
+PerfectBlock  won 52 lost 28 none 0 | 65% | ring-outs 5 | 15 s a round
+Bouncy        won 39 lost 40 none 1 | 49% | ring-outs 7 | 15 s a round
+Showboat      won 29 lost 50 none 1 | 37% | ring-outs 11 | 14 s a round
+Payback       won 54 lost 24 none 2 | 69% | ring-outs 6 | 14 s a round
+Glass         won 33 lost 46 none 1 | 42% | ring-outs 2 | 10 s a round
+NotDead       won 50 lost 29 none 1 | 63% | ring-outs 5 | 17 s a round
+Cornered      won 45 lost 34 none 1 | 57% | ring-outs 6 | 14 s a round
+Jack          won 34 lost 46 none 0 | 42% | ring-outs 8 | 16 s a round
+Vampire       won 51 lost 29 none 0 | 64% | ring-outs 3 | 15 s a round

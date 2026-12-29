@@ -1,0 +1,13 @@
+quits | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host lobby after the guest left: Friend disconnected. Waiting on UDP 9150...
+    guest guest leaves
+slow3 | starts host 4 guest 4 | guest after host, ms [4, -31, -26, -9] | errors 0
+    guest freeze 3
+ping300 | starts host 4 guest 4 | guest after host, ms [4, -27, -7, 4] | errors 0
+ping150 | starts host 4 guest 4 | guest after host, ms [-14, -16, -18, 8] | errors 0
+plain | starts host 4 guest 4 | guest after host, ms [-14, -4, -22, -11] | errors 0
+quits_late | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host lobby after the guest left: Waiting for a friend on UDP 9160...
+slow14 | starts host 0 guest 0 | guest after host, ms [] | errors 0
+    host cancelled, back in the lobby, guest still connected True
+    guest freeze 14

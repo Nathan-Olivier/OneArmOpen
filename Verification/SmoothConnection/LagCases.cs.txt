@@ -1,0 +1,243 @@
+// TEMPORARY. Goes into Assets as LagCases.cs together with LagProbe.cs, for a test build only. Never ship.
+// near0..near5: one kind of punch at distances around its reach. nearA, nearP: hooks around the limit of angle and pitch.
+// One reported problem per case: -lagCase miss|lands|stall|hitch|practice|aim|rim|throw|throwrope|combo on both copies.
+// throw, throwrope: grab, then two quick easy clicks. With -lagOldThrow the guest sends them the way v0.8.0 did.
+using System;
+using System.Collections;
+using UnityEngine;
+namespace OneArmOpen
+{
+    public sealed partial class RingGame
+    {
+        sealed partial class LagRig
+        {
+            bool wantGuard; int seenAim; float hostClock;
+            static readonly RingMatch.Move[] Kinds={RingMatch.Move.Jab,RingMatch.Move.Hook,RingMatch.Move.Uppercut,RingMatch.Move.Punch,RingMatch.Move.PowerUp,RingMatch.Move.PowerDown};
+            static readonly float[] Gaps={-.12f,-.04f,.03f,.08f,.13f,.18f,.23f,.28f,.34f,.42f};
+            int spot=-1; float idle;
+            PunchKind NearKind=>kase=="near0"?PunchKind.Jab:kase=="near2"?PunchKind.Uppercut:kase=="near3"?PunchKind.Straight:kase=="near4"?PunchKind.Overhand:kase=="near5"?PunchKind.Charged:PunchKind.Hook;
+            // The rival stands still. Both fighters return to the next distance once the guest has been idle for a while.
+            void NearHost()
+            {
+                var a=g.match.Players[0];var b=g.match.Players[1];
+                b.Energy=RingMatch.MaxEnergy;b.HP=a.HP=RingMatch.Health;b.Stun=a.Stun=0;Array.Clear(b.Body.Injury,0,RingBody.N);Array.Clear(a.Body.Injury,0,RingBody.N);
+                if(b.Impact){var d=a.Position-b.Position;d.y=0;Mark($"IMPACT {b.Click} gap {F((d.magnitude-b.Radius)*100)} dot {F(Vector3.Dot(b.StrikeDir,d.normalized))} {b.Outcome} {b.Kind}");}
+                idle=b.Swing<=0&&b.Recover<=0&&b.Charge<=0&&!a.Floored?idle+RingMatch.Step:0;
+                if(idle>.7f||spot<0)
+                {
+                    spot++;idle=-1.3f; float gap=kase=="nearA"||kase=="nearP"?-.25f:Gaps[spot%Gaps.Length]; float reach=b.Reach+PunchSpec.For(NearKind).Range+gap;
+                    b.Position=new Vector3(3,0,0);a.Position=new Vector3(3-reach,0,0);b.Velocity=a.Velocity=b.Tilt=a.Tilt=b.TiltRate=a.TiltRate=Vector3.zero;b.Grip=a.Grip=0;
+                }
+                else if(b.Swing<=0||!b.Impact){a.Velocity=Vector3.zero;a.Position=new Vector3(3-(b.Reach+PunchSpec.For(NearKind).Range+(kase=="nearA"||kase=="nearP"?-.25f:Gaps[spot%Gaps.Length])),0,0);}
+            }
+            IEnumerator Near()
+            {
+                for(int rep=0;rep<10;rep++)
+                {
+                    g.pitch=kase=="nearP"?-8*rep:8; g.yaw=kase=="nearA"?-90+34+rep*2.4f:-90;
+                    // Wait for the return to the start.
+                    float limit=Time.unscaledTime+4,still=0;
+                    while(Time.unscaledTime<limit&&still<.45f){bool there=(g.view[1].Position-new Vector3(3,0,0)).magnitude<.01f&&g.view[1].Swing<=0;still=there?still+Time.unscaledDeltaTime:0;yield return null;}
+                    var kind=NearKind; float held=0;
+                    if(kind==PunchKind.Overhand||kind==PunchKind.Charged){held=kind==PunchKind.Charged?.7f:.08f;g.SendAction(RingMatch.Move.PowerDown);yield return new WaitForSecondsRealtime(held);g.SendAction(RingMatch.Move.PowerUp);}
+                    else g.SendAction(kind==PunchKind.Jab?RingMatch.Move.Jab:kind==PunchKind.Uppercut?RingMatch.Move.Uppercut:kind==PunchKind.Straight?RingMatch.Move.Punch:RingMatch.Move.Hook);
+                    int click=g.actionSequence; float worst=0,step=0; var last=g.shown[1]; float t0=Time.unscaledTime;
+                    while(Time.unscaledTime-t0<.75f||g.view[1].Swing>0||g.view[1].Recover>0)
+                    {
+                        yield return new WaitForEndOfFrame(); worst=Mathf.Max(worst,g.ownError.magnitude); step=Mathf.Max(step,(g.shown[1]-last).magnitude); last=g.shown[1];
+                        if(Time.unscaledTime-t0>3) break;
+                    }
+                    Mark($"NEAR {click} correction {F(worst*100)} step {F(step*100)}");
+                }
+            }
+            void CaseHost()
+            {
+                if(kase.StartsWith("near")){NearHost();return;}
+                if(kase.StartsWith("throw")||kase=="combo"){ThrowHost();return;}
+                var a=g.match.Players[0];var b=g.match.Players[1];
+                hostClock+=RingMatch.Step;
+                if(kase=="miss"||kase=="aim"||kase=="rim"||kase=="lands")
+                {
+                    b.Energy=RingMatch.MaxEnergy;b.HP=a.HP=RingMatch.Health;b.Stun=0;
+                    if(kase!="lands"){a.Position=new Vector3(-4.6f,0,-4.6f);a.Velocity=Vector3.zero;}
+                    else if(b.Swing<=0&&b.Recover<=0){a.Position=Vector3.left*.68f;b.Position=Vector3.right*.68f;a.Velocity=b.Velocity=Vector3.zero;}
+                }
+                if(kase=="rim" && Mathf.Repeat(hostClock,3.2f)<RingMatch.Step)
+                {b.Position=new Vector3(5.2f,0,0);b.Velocity=b.Tilt=b.TiltRate=Vector3.zero;b.Teeter=0;b.Grip=0;}
+                if(b.AttackId!=seenAim){seenAim=b.AttackId;Mark("strike "+seenAim+" "+F(Mathf.Atan2(b.StrikeDir.x,b.StrikeDir.z)*Mathf.Rad2Deg)+" "+b.Kind);}
+            }
+            IEnumerator Case()
+            {
+                fightAt=float.MaxValue; drive=true;
+                if(host)
+                {
+                    if(kase=="practice"){yield return new WaitForSecondsRealtime(4);Finish();yield break;}
+                    float end=Time.unscaledTime+(kase=="stall"||kase=="hitch"?30:36),flip=0,sign=1;
+                    while(Time.unscaledTime<end)
+                    {
+                        if((kase=="stall"||kase=="hitch")&&Time.unscaledTime>flip){flip=Time.unscaledTime+1;sign=-sign;want=new Vector2(sign,0);}
+                        yield return null;
+                    }
+                    Finish(); yield break;
+                }
+                yield return new WaitForSecondsRealtime(1);
+                if(kase=="miss"||kase=="lands") yield return Misses();
+                else if(kase.StartsWith("throw")) yield return Throws();
+                else if(kase=="combo") yield return Combos();
+                else if(kase=="aim") yield return Aims();
+                else if(kase=="rim") yield return Rims();
+                else if(kase.StartsWith("near")) yield return Near();
+                else if(kase=="practice") yield return IntoPractice();
+                else yield return Stalls();
+                Finish();
+            }
+            // Own punches. How far does the picture have to be corrected when the host answers?
+            IEnumerator Misses()
+            {
+                float side=1;
+                foreach(var kind in Kinds)
+                {
+                    float worst=0,step=0,speed=0; string name=kind==RingMatch.Move.PowerUp?"Overhand":kind==RingMatch.Move.PowerDown?"Charged":kind.ToString();
+                    for(int rep=0;rep<3;rep++)
+                    {
+                        side=-side; g.yaw=kase=="lands"?-90:90*side; g.pitch=5; yield return new WaitForSecondsRealtime(.15f);
+                        if(name=="Overhand"||name=="Charged")
+                        {
+                            g.SendAction(RingMatch.Move.PowerDown); yield return new WaitForSecondsRealtime(name=="Charged"?.7f:.08f); g.SendAction(RingMatch.Move.PowerUp);
+                        }
+                        else g.SendAction(kind);
+                        var last=g.shown[1]; float end=Time.unscaledTime+1.55f;
+                        while(Time.unscaledTime<end)
+                        {
+                            yield return new WaitForEndOfFrame();
+                            float d=(g.shown[1]-last).magnitude; last=g.shown[1];
+                            step=Mathf.Max(step,d); speed=Mathf.Max(speed,d/Mathf.Max(.004f,Time.unscaledDeltaTime));
+                            worst=Mathf.Max(worst,g.ownError.magnitude);
+                        }
+                    }
+                    Mark($"CASE {kase} {name} worst correction {F(worst*100)} cm; largest frame step {F(step*100)} cm; top speed {F(speed)} m/s; ping {F(g.pingMs)}");
+                }
+            }
+            // The rival stands still. Once the guest has been idle for a while, both go back to their places.
+            void ThrowHost()
+            {
+                var a=g.match.Players[0];var b=g.match.Players[1];
+                b.Energy=RingMatch.MaxEnergy;b.HP=a.HP=RingMatch.Health;b.Stun=a.Stun=0;Array.Clear(b.Body.Injury,0,RingBody.N);Array.Clear(a.Body.Injury,0,RingBody.N);
+                idle=b.Grip==0&&b.Swing<=0&&b.Recover<=0?idle+RingMatch.Step:0;
+                if(idle<1.3f) return;
+                bool rope=kase=="throwrope"; var at=rope?new Vector3(5.6f,0,5.6f):Vector3.zero;
+                a.Position=at+Vector3.left*(rope?1.2f:.6f);b.Position=at+Vector3.right*(rope?0:.6f);
+                a.Velocity=b.Velocity=a.Tilt=b.Tilt=a.TiltRate=b.TiltRate=Vector3.zero;b.Hold=0;a.Teeter=b.Teeter=0;
+                a.ResetBody();b.ResetBody();
+            }
+            // Grab, then click twice, 120 ms apart. The hand must be empty afterwards.
+            IEnumerator Throws()
+            {
+                bool old=Array.IndexOf(Environment.GetCommandLineArgs(),"-lagOldThrow")>=0; int held=0,again=0,punched=0,none=0;
+                g.easy=true;
+                for(int i=0;i<8;i++)
+                {
+                    g.yaw=-90;g.pitch=5;yield return new WaitForSecondsRealtime(2.2f);
+                    g.SendAction(RingMatch.Move.Grip);float t0=Time.unscaledTime;
+                    while(g.view[1].Grip!=1&&Time.unscaledTime-t0<1.2f)yield return null;
+                    if(g.view[1].Grip!=1){none++;continue;}
+                    held++;yield return new WaitForSecondsRealtime(.4f);
+                    int attack=g.view[1].AttackId; float turn=kase=="throwrope"?-260:0;
+                    for(int c=0;c<2;c++)
+                    {
+                        float t=Time.unscaledTime+.12f;
+                        while(Time.unscaledTime<t){g.yaw=Mathf.DeltaAngle(0,g.yaw+turn*Time.unscaledDeltaTime);yield return null;}
+                        if(old&&g.view[1].Grip==1)g.SendAction(RingMatch.Move.Grip); else if(!g.ThrowClick())g.SendAction(g.PunchNow);
+                    }
+                    // Wait until the host has answered both, then look at the hand.
+                    yield return new WaitForSecondsRealtime(.7f);
+                    if(g.view[1].Grip!=0){again++;g.SendAction(RingMatch.Move.Release);yield return new WaitForSecondsRealtime(.5f);}
+                    if(g.view[1].AttackId!=attack)punched++;
+                }
+                Mark($"CASE {kase} {(old?"old clicks":"new clicks")} held {held} of 8; hand holds again after two clicks {again}; second click punched {punched}; ping {F(g.pingMs)}");
+            }
+            // Hammer the easy button in front of the rival. How often does the glove start one punch and then become another?
+            IEnumerator Combos()
+            {
+                g.easy=true;int drawn=0,changed=0;
+                for(int i=0;i<9;i++)
+                {
+                    g.yaw=-90;g.pitch=5;yield return new WaitForSecondsRealtime(2);
+                    float t0=Time.unscaledTime,next=0;int id=0;var kind=PunchKind.Straight;
+                    while(Time.unscaledTime-t0<1.6f)
+                    {
+                        if(Time.unscaledTime>next&&Time.unscaledTime-t0<.9f){next=Time.unscaledTime+.11f;g.SendAction(g.PunchNow);}
+                        yield return new WaitForEndOfFrame();
+                        var me=g.Mine;
+                        if(me.Swing<=0) continue;
+                        if(me.Click!=id){id=me.Click;kind=me.Kind;drawn++;}
+                        else if(me.Kind!=kind){changed++;kind=me.Kind;}
+                    }
+                }
+                Mark($"CASE combo punches drawn {drawn}; changed into another punch while drawn {changed}; host threw {g.view[1].AttackId}; ping {F(g.pingMs)}");
+            }
+            // Click, then turn away on the next frame. The strike must keep the direction of the click.
+            IEnumerator Aims()
+            {
+                for(int i=0;i<26;i++)
+                {
+                    float aim=-90+(i%5)*20; g.yaw=aim; g.pitch=5; yield return new WaitForSecondsRealtime(.5f);
+                    yield return new WaitForEndOfFrame();
+                    Mark("aim "+F(aim)); g.SendAction(RingMatch.Move.Jab);
+                    yield return null; g.yaw=aim+55; yield return new WaitForSecondsRealtime(.55f);
+                }
+            }
+            // Walk onto an open rim, then step back in. The view must not be pulled out again.
+            IEnumerator Rims()
+            {
+                float worst=0; int teeters=0;
+                for(int rep=0;rep<9;rep++)
+                {
+                    g.yaw=90; want=Vector2.zero;
+                    float limit=Time.unscaledTime+4; while(Time.unscaledTime<limit && !(Mathf.Abs(g.view[1].Position.x-5.2f)<.02f&&g.view[1].Velocity.sqrMagnitude<.01f)) yield return null;
+                    yield return new WaitForSecondsRealtime(.45f);
+                    want=new Vector2(0,1); bool over=false; float until=Time.unscaledTime+.56f; while(Time.unscaledTime<until) yield return null;
+                    want=new Vector2(0,-1); yield return new WaitForSecondsRealtime(.12f);
+                    float inner=g.shown[1].x; until=Time.unscaledTime+.85f; float back=0;
+                    while(Time.unscaledTime<until){yield return new WaitForEndOfFrame();over|=g.view[1].Teeter>0;inner=Mathf.Min(inner,g.shown[1].x);back=Mathf.Max(back,g.shown[1].x-inner);}
+                    if(over){teeters++;worst=Mathf.Max(worst,back);} want=Vector2.zero;
+                }
+                Mark($"CASE rim teetered {teeters} times; worst pull back outward {F(worst*100)} cm; ping {F(g.pingMs)}");
+            }
+            // The host quits while the guest guards and moves. Practice must start clean.
+            IEnumerator IntoPractice()
+            {
+                wantGuard=true; want=new Vector2(1,0);
+                while(g.phase!=RingMatch.Stage.Waiting) yield return null;
+                wantGuard=false; want=Vector2.zero; yield return new WaitForSecondsRealtime(.5f);
+                g.StartPractice(); bool stuck=false; float drift=0;
+                while(g.phase!=RingMatch.Stage.Fighting) yield return null;
+                float end=Time.unscaledTime+3;
+                while(Time.unscaledTime<end){yield return new WaitForEndOfFrame();stuck|=g.OwnGuard&&!g.view[0].Guard;drift=Mathf.Max(drift,(g.OwnVelocity-g.view[0].Velocity).magnitude);}
+                Mark($"CASE practice guard stuck {stuck}; still looking ahead {g.foreseeing}; own speed wrong by {F(drift)} m/s");
+            }
+            // The rival strafes all the time while the line or this computer pauses.
+            IEnumerator Stalls()
+            {
+                float start=Time.unscaledTime,normal=0,peak=0,slow=0,skip=0,resumed=-9; int n=0; var last=g.shown[0]; bool slept1=false,slept2=false; float quietSkip=0;
+                float lastState=g.lastStateTime;
+                while(Time.unscaledTime-start<26)
+                {
+                    yield return new WaitForEndOfFrame();
+                    float t=Time.unscaledTime-start;
+                    if(kase=="hitch"&&!slept1&&t>8){slept1=true;System.Threading.Thread.Sleep(600);}
+                    if(kase=="hitch"&&!slept2&&t>17){slept2=true;System.Threading.Thread.Sleep(900);}
+                    if(g.lastStateTime-lastState>.25f) resumed=Time.unscaledTime;
+                    lastState=g.lastStateTime;
+                    float step=(g.shown[0]-last).magnitude; last=g.shown[0];
+                    if(t<7){normal+=(float)g.line.Delay;n++;if(t>1)quietSkip=Mathf.Max(quietSkip,step);continue;}
+                    float extra=(float)g.line.Delay-normal/n;
+                    peak=Mathf.Max(peak,extra); if(extra>.1f) slow+=Time.unscaledDeltaTime;
+                    // The first moment after a pause always catches up. Later jumps are the bug.
+                    if(Time.unscaledTime-resumed>.25f && Time.unscaledTime-g.lastStateTime<.1f) skip=Mathf.Max(skip,step);
+                }
+                Mark($"CASE {kase} extra rival delay up to {F(peak*1000)} ms; above 100 ms for {F(slow)} s; largest later rival step {F(skip*100)} cm (normally {F(quietSkip*100)} cm)");
+            }
+        }
+    }
+}

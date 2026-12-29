@@ -1,11 +1,17 @@
 # One Arm Open — Progress
 
-Last updated: 2026-12-28
+Updated 29 December 2026
 
 ## Goal
 A small playable multiplayer prototype for macOS and Windows, with host/join for two players.
 
-## Now · Friends Alpha v0.12.0 · 28 December 2026
+## Current · Friends Alpha v0.12.0 · 29 December 2026
+
+- [Both downloads](https://github.com/Nathan-Olivier/OneArmOpen/releases/tag/v0.12.0-friends-alpha) and the Unity project share the private OneArmOpen repository. Sign in with an account that has access. See [README.md](README.md) for controls and invites.
+- Mac and Windows x64 builds succeeded. The 680 editor checks and two fight signatures passed on each target. The Mac release was launched. See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) for build details and checksums.
+- Windows execution and a two-computer game remain unverified. Run a first-to-nine match, swap host and guest, then try a rematch.
+
+## Previous · Friends Alpha v0.12.0 · 28 December 2026
 
 - A **release candidate**: faults from three reviews fixed, rounded menus, a guide for problems, a changelog and [HANDOVER.md](HANDOVER.md) for whoever takes over. No new features. Protocol 20, so older builds cannot join.
 - 680 checks in 13 editor suites pass. Two scripted copies on one Mac agreed under ten simulated connections and played eight whole matches with rematches.

@@ -1,30 +1,38 @@
 # One Arm Open
 
-Fight a friend in first person in a training ring. Each fighter has one glove. Blue hosts and red joins. Pick one of four fighters, a map and the rules before hosting or practicing.
+**Friends Alpha · v0.12.0** &nbsp; · &nbsp; First-person boxing for two players
+
+Each fighter gets one glove. Punch, grab, throw or knock your rival out of the ring. Choose one of four fighters and fight to nine, or try a short practice match against the computer.
+
+## Download the game
+
+[Windows x64 ZIP](https://github.com/Nathan-Olivier/OneArmOpen/releases/download/v0.12.0-friends-alpha/OneArmOpen-v0.12.0-Windows-x64.zip) &nbsp; · &nbsp; [Mac ZIP for Apple silicon](https://github.com/Nathan-Olivier/OneArmOpen/releases/download/v0.12.0-friends-alpha/OneArmOpen-v0.12.0-macOS-arm64.zip) &nbsp; · &nbsp; [Release notes and checksums](https://github.com/Nathan-Olivier/OneArmOpen/releases/tag/v0.12.0-friends-alpha)
+
+Sign in with a GitHub account that has access to this private repository. Both players need **v0.12.0** with protocol **20**. The ZIPs under **Assets** contain the game. The automatic source archives are for development.
+
+| Platform | Start playing |
+| --- | --- |
+| Windows x64 | Choose **Extract All**, then open **One Arm Open.exe** in the extracted folder. Keep the data folder and DLLs beside it. |
+| Apple silicon Mac | Unzip the archive and open **One Arm Open.app**. |
+
+These are independent alpha builds without distribution signing or notarization. Check the archive's SHA-256 against the release if you need to verify a copy.
+
+**Quick start** · Choose **Practice vs CPU** for a local fight. For online play, **Host Match → Create Invite → Copy Code**. The second player copies the code and selects **Paste & Join**. The host clicks **Start Match**. Press **F1** for controls and **F3** for connection details.
+
+[Controls](#controls) · [Options](#options) · [Troubleshooting](#something-is-wrong) · [Changelog](CHANGELOG.md) · [Project setup](#project) · [Development log](DEVELOPMENT_LOG.md)
 
 ## Play together
 
-Use matching **Friends Alpha v0.12.0** builds on both computers. Older builds cannot join. If the host turns you away because of different fight settings, compare the settings code that the message or F3 shows on both computers.
+1. Choose your fighter. The host picks an arena and 3, 5 or 9 points to win. Nine is the default.
+2. The host creates an invite and shares the code privately. Keep the game open.
+3. The guest pastes the code or enters it manually and chooses **Join**.
+4. Wait for both fighters in the lobby. The host starts the match. Both players must vote **Rematch** to play again.
 
-1. On Windows, choose **Extract All** on the ZIP, open the extracted folder and launch **One Arm Open.exe**. Keep all the files together. On Apple silicon Macs, open **One Arm Open.app**.
-2. The host chooses **Host Match**, picks 3, 5 or 9 points to win and clicks **Create Invite**. Nine is the default.
-3. Click **Copy Code** and send that code privately to your friend. Keep the host game open.
-4. Your friend copies just the code, leaves the field empty and clicks **Paste & Join**. They can also type the code and click **Join**.
-5. Once the guest appears, click **Start Match**. The camera flies into the ring and counts down. The fight starts at the same moment on both computers, once both are ready. Both players choose **Rematch** at the end to play again.
-
-The game signs in anonymously to Unity Relay. Both computers need internet access to the service. Your friend needs no Unity account, VPN, router configuration or Unity installation. If a code expires, leave the lobby and create a fresh invite. A disconnect ends the current match.
+Invite matches use Unity Relay. Both computers need internet. Players do not need the Unity Editor or a Unity account. A disconnect ends the match.
 
 ### If it feels laggy
 
-Press **F3** and look at **PING**. Your own movement stays quick at any ping, but hits and grabs arrive that much later.
-
-Invite codes use Unity's servers. There are none in Africa, so two players in South Africa connect through Mumbai at a ping of about 300 ms. A direct connection should be much faster, but has not been tested yet:
-
-1. Both install the same private network app, such as Tailscale or ZeroTier, and join one network.
-2. Both choose **Local / LAN**. The host clicks **Host Local**.
-3. The guest enters the host's address from that app and clicks **Join Local**.
-
-If the game runs slowly, set **Graphics** to **Fast** under **Options, Screen**. The host needs at least 20 frames per second. Below that, both players see slow motion.
+Press **F3** to check ping. The host confirms hits and grabs. High latency gives the host an advantage. Swap hosts after a match to compare. If you are on the same network, you can also try [Local / LAN](#local-or-lan).
 
 ## Controls
 
@@ -35,7 +43,7 @@ If the game runs slowly, set **Graphics** to **Fast** under **Options, Screen**.
 | Sprint | Hold Shift |
 | Quick step to dodge or close in | Tap Space with a direction |
 | Knock a rival back with your shoulder | Sprint into them |
-| Punch | Left click. Click again after a hit for a combo: jab, hook, uppercut |
+| Punch | Left click. Click again after each hit to chain a jab, hook and uppercut |
 | Straight in a combo | Hold W while you click |
 | Running punch | Sprint at your rival, then left click |
 | Heavy punch | Right click or F. Hold it for more power, then release |
@@ -47,7 +55,7 @@ If the game runs slowly, set **Graphics** to **Fast** under **Options, Screen**.
 | Pause menu and options | Escape |
 | Keep the list of controls on screen | F1 |
 
-**Every key can be changed** under **Options, Controls**. The same page has the **Classic** punch style from earlier versions: left click with a direction (none jab, W straight, A or D hook, S uppercut), overhand on F, grab on E or right click. In Classic you throw a rival with E, Q or right click, not with left click. Both styles throw the same punches for the same stamina.
+**Every key can be changed** under **Options, Controls**. The same page has the **Classic** punch style from earlier versions. Left click with a direction (none jab, W straight, A or D hook, S uppercut), overhand on F, grab on E or right click. In Classic, throw a rival with E, Q or right click. Both styles throw the same punches for the same stamina.
 
 **Practice vs CPU** starts an offline first-to-three fight. Escape pauses it, except while you choose a card. A match against a friend goes on while your menu is open.
 
@@ -63,11 +71,8 @@ Open them from the lobby, or press Escape.
 
 | Problem | Try this |
 | --- | --- |
-| The Mac says the app cannot be opened | The game is not signed by Apple. Open **System Settings, Privacy & Security**, scroll down and choose **Open Anyway** |
-| Windows shows a blue warning | The game is not signed. Choose **More info**, then **Run anyway**. Only do this with a copy you got from your friend |
 | "Could not join" | Use the same version on both computers, then create a new invite |
 | The code does not work | Codes run out. The host leaves and creates a new one |
-| Joining over LAN times out | Check the address and the port, and allow the game through the firewall on the host |
 | It runs slowly | **Options, Screen, Graphics: Fast**, and close other programs. The host matters most |
 | Hits arrive late | Press F3. A ping above 150 ms is felt. See "If it feels laggy" |
 | The picture shakes too much | **Options, Game**: set Shake and Injury sway to Off |
@@ -77,7 +82,7 @@ Open them from the lobby, or press Escape.
 
 - At a high ping the host has a clear advantage. Swap the host after every match.
 - A lost connection ends the match.
-- Not yet tested: the Windows version, two separate computers, and matches between real people.
+- Windows execution, play between two separate computers and human match balance still need testing.
 - Sound effects are switched off.
 
 ## Heavy Hands
@@ -146,6 +151,16 @@ Both players can choose **Local / LAN**. The host chooses **Host Local**. The gu
 
 ## Project
 
-Unity 6000.7.1f1, Netcode for GameObjects 3.3.1 and Multiplayer Services 2.6.0. Open Assets/Scenes/SampleScene.unity and enter Play Mode. The host simulates movement, combat, holds and scoring. The host also solves foot placement and the live joints. Clients smooth the received pose and animate the first-person glove, camera and knockout ragdolls locally. See DEVELOPMENT_LOG.md for physics tuning and verification. Online invites use the linked Unity project and Relay over DTLS over UDP. See PROGRESS.md in the project for test results and open issues.
+Open the repository root in **Unity 6000.7.1f1**. Load `Assets/Scenes/SampleScene.unity`, press Play and choose **Practice vs CPU**. The project pins Netcode for GameObjects 3.3.1 and Multiplayer Services 2.6.0.
 
-See CHANGELOG.md for what changed in each version. See DEVELOPMENT.md for the project audit, architecture and repeatable simulation checks.
+| Location | Contents |
+| --- | --- |
+| [Assets/OneArmOpen](Assets/OneArmOpen) | Gameplay, networking, UI and four fighters |
+| [Resources](Assets/OneArmOpen/Resources) | Fight, knockdown and movement settings |
+| [Art/Fighters](Art/Fighters) | Blender source and import tools |
+| [Verification](Verification) | Editor checks, simulation tools and earlier results |
+| [Development](DEVELOPMENT.md) | How to run the checks and compare rules |
+| [Handover](HANDOVER.md) | Build notes, known issues and the first two-computer test |
+| [Design](GDD.md) | Game design and scope |
+
+Use the same project revision and settings for both platforms. Build a normal macOS Apple silicon player and a Windows x86-64 player. Keep test drivers outside `Assets`. Publish the complete ZIPs together under [Releases](https://github.com/Nathan-Olivier/OneArmOpen/releases).

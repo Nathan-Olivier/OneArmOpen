@@ -1,3 +1,33 @@
+# One Arm Open · Friends Alpha v0.12.0
+
+## Release verification · 29 December 2026
+
+**Target** — A single private source repository with a [Friends Alpha release](https://github.com/Nathan-Olivier/OneArmOpen/releases/tag/v0.12.0-friends-alpha) for macOS and Windows. Protocol 20. Both players must use this version.
+
+**Last verified** — v0.12.0 compiled for both targets. The Apple silicon Mac player started with Metal and displayed the Friends Alpha v0.12.0 main menu. A single menu reading showed 60 FPS at 16.7 ms per frame. This was not a gameplay benchmark. The Windows executable was built and inspected on macOS. A real Windows launch and a match between two computers are still pending. Earlier playtest reports below are historical.
+
+The new main branch starts at `996e9cc`. Its Git tree `eefa5bc2dbab62e4921ed3875d5549ed057fae9a` matched the FLDP friends-alpha checkout `4b7a1d8` before building. Both players were built from the same game source in Unity 6000.7.1f1 via CLI and Pipeline. The original history was preserved separately. Release work changed the player documentation and handover. There were no changes to game rules, assets or network messages.
+
+| Target | Build | Errors | Warnings | Editor checks on Mac |
+| --- | --- | ---: | ---: | ---: |
+| macOS | build_49f3bc9d86ac | 0 | 0 | 680 |
+| Windows | build_e37e7708e5bc | 0 | 1 | 680 |
+
+The first Windows RulesFingerprint call exceeded the CLI’s 30 second limit. A second run with the Windows target active and a 155 second timeout completed both comparisons. The Windows build reported one warning about Unity changing three URP scene template materials in the package cache (Ground, Metal_Black and Black). No package files changed in Git. The Mac build had no warnings.
+
+Both target runs reproduced `14ac3e57040292a9` and `a388e26f1afb4cfb` in RulesFingerprint. Reproduce with the loop in [DEVELOPMENT.md](DEVELOPMENT.md). The counts exclude five suite summary lines per target. Only the editor simulations and release startup described above were repeated. No new Relay match, latency benchmark or human playtest was run for this packaging pass.
+
+A first copy under Documents had hidden package directories and could not compile. A fresh export under Developer restored the original game tree and reused the same installed package versions. The first clean editor session ended during checks. The full suite was restarted in a new session. Builds used the normal release options and excluded the two editor compiler DLLs via a temporary in-memory filter. The game assemblies, scene, services, architecture and archive contents were checked. Each ZIP contains a short player guide.
+
+```text
+68978be61b5f2adffeeabdea3ec17ab9fc7154f9e8a010dd2a32fdbbde221313  OneArmOpen-v0.12.0-macOS-arm64.zip
+f54f33d4f91e0f389ee604994c211de2cc24e735df8870011919615ff0160758  OneArmOpen-v0.12.0-Windows-x64.zip
+```
+
+**Next test** — Have one person run the Windows ZIP and the other use the Mac ZIP. Check F3 ping, play to nine with cards, rematch and swap hosts. Record any delay on throws or heavy punches. High ping can favor the host. Sound effects are disabled. Keep the previous known issues below for the next review.
+
+---
+
 # One Arm Open · Friends Alpha
 
 ## Version record · 28 December 2026
